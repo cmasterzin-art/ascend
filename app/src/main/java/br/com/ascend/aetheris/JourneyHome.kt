@@ -65,9 +65,11 @@ import java.util.Locale
   }
   val nb = LocalNorthborn.current
   val loom = remember(s, day, relaxed) { loomRows(s, day, relaxed = relaxed) }
+  val rot = remember(s, day) { rotLevel(s, day) }
+  val appearance = LocalAppearance.current
   EngravedBackdrop {
    androidx.compose.foundation.lazy.LazyColumn(
-       Modifier.fillMaxSize().testTag("journey_list").semantics{contentDescription="Central da Jornada"},
+       Modifier.fillMaxSize().rotVeil(rot, appearance).testTag("journey_list").semantics{contentDescription="Central da Jornada"},
        state=listState,
        contentPadding=PaddingValues(horizontal=20.dp, vertical=16.dp),
        verticalArrangement=Arrangement.spacedBy(11.dp)
@@ -80,6 +82,12 @@ import java.util.Locale
      Loom(loom, loomFooter(done, due.size, last.takeIf { now.toLocalTime() < it }),
       onWeave = { h -> vm.run { vm.repo.progress(h, day, 1) } },
       onOpen = { h -> onProgress(h, s.record(h.id, day)) })
+    }
+    if (rot > 0) item(key="rot-line") {
+     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Eyebrow("O Cronista", nb.accentEmber)
+      Text(rotLine(rot), color = nb.inkPrimary, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
+     }
     }
     item { CompactHero(s, day, onPortrait) }
     item {

@@ -159,8 +159,25 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
     error?.let{AetherDialog(onDismissRequest={vm.error.value=null},title="Não foi possível concluir",confirmButton={TextButton({vm.error.value=null}){Text("Entendi")}}){Text(it)}}
     levelup?.let{event->LevelUp(event,{levelup=null})}
 }
-@Composable fun LevelUp(event:GameEvent,onClose:()->Unit){
+@Composable fun LevelUp(event:GameEvent,onClose:()->Unit,onLosses:()->Unit=onClose){
     val nb=LocalNorthborn.current
+    if(isLevelDrop(event)){
+        AetherDialog(
+            onDismissRequest = onClose,
+            title = "O fio se rompe",
+            kind = SurfaceKind.Operational,
+            confirmButton = { NorthbornButton("Ver perdas", { onClose(); onLosses() }, role = NorthbornButtonRole.Primary) },
+            dismissButton = { NorthbornButton("Fechar", onClose, role = NorthbornButtonRole.Tertiary) }
+        ){
+            Eyebrow("A podridão avança", nb.accentEmber)
+            droppedLevel(event)?.let { Text("Nível $it", color = nb.accentEmber, fontFamily = SagaFont, fontSize = 30.sp) }
+            Text(event.message, color = nb.inkSecondary)
+            event.highlights.filterNot { it.startsWith("O fio se rompe") }.forEach { Text("✦ $it", color = nb.inkPrimary) }
+            NorthbornDivider(NorthbornDividerStyle.Hairline)
+            Text("Corrija dias perdidos no Livro de Perdas ou teça hoje para estancar.", color = nb.inkPrimary)
+        }
+        return
+    }
     AetherDialog(
         onDismissRequest = onClose,
         title = if(event.level>0)"Nível ${event.level}" else "Marcas na saga",
