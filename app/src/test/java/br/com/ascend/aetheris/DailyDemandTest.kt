@@ -1,5 +1,6 @@
 package br.com.ascend.aetheris
 
+import android.app.AlarmManager
 import android.app.NotificationManager
 import org.junit.Assert.*
 import org.junit.Test
@@ -65,5 +66,22 @@ class DailyDemandTest {
         Demands.notify(context, 2, state(), day)
         assertEquals(1, nm.allNotifications.size)
         assertEquals("cobranca", nm.allNotifications.single().channelId)
+    }
+
+    @Test fun noDemandAlarmsWhileLawIsOff() {
+        val context = RuntimeEnvironment.getApplication()
+        val alarms = shadowOf(context.getSystemService(AlarmManager::class.java))
+        val morning = ZonedDateTime.of(2026, 12, 1, 8, 0, 0, 0, ZoneId.systemDefault())
+        Demands.schedule(context, state().copy(ledger = listOf(lawMarker(false, day))), defaultDemandTimes, morning)
+        assertTrue(alarms.scheduledAlarms.isEmpty())
+        Demands.schedule(context, state(), defaultDemandTimes, morning)
+        assertEquals(3, alarms.scheduledAlarms.size)
+    }
+
+    @Test fun rhythmCopyFollowsLawEvenInRelaxedMode() {
+        assertFalse(rhythmText(relaxed = true, lawActive = true).contains("sem cobrança"))
+        assertTrue(rhythmText(relaxed = true, lawActive = true).contains("Lei do Norte"))
+        assertTrue(rhythmText(relaxed = true, lawActive = false).contains("sem cobrança"))
+        assertTrue(rhythmText(relaxed = false, lawActive = true).contains("sangram"))
     }
 }

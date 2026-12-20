@@ -17,10 +17,10 @@ import java.security.MessageDigest
 val Context.preferences by preferencesDataStore("ascend_settings")
 class AscendApp:Application(){
     val database by lazy { Room.databaseBuilder(this,GameDatabase::class.java,"ascend.db").addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4,MIGRATION_4_5,MIGRATION_5_6,MIGRATION_6_7,MIGRATION_7_8,MIGRATION_8_9,MIGRATION_9_10,MIGRATION_10_11).build() }
-    val repository by lazy { GameRepository(database){s->HabitWidget.refresh(this,s);runCatching{Demands.schedule(this,s);DaySettle.schedule(this)}} }
+    val repository by lazy { GameRepository(database,PrefsLawWitness(this)){s->HabitWidget.refresh(this,s);runCatching{Demands.schedule(this,s);DaySettle.schedule(this)}} }
 }
 data class GameEvent(val message:String,val level:Int=0,val xp:Long=0,val coins:Long=0,val points:List<Long> = emptyList(),val highlights:List<String> = emptyList())
-class GameRepository(private val db:GameDatabase,private val onChanged:(GameState)->Unit={}){
+class GameRepository(private val db:GameDatabase,private val witness:LawWitness=MemoryLawWitness(),private val onChanged:(GameState)->Unit={}){
     private val d=db.dao(); private val lock=Mutex()
     val state=MutableStateFlow<GameState?>(null)
     val events=MutableSharedFlow<GameEvent>(extraBufferCapacity=10)
@@ -42,7 +42,15 @@ class GameRepository(private val db:GameDatabase,private val onChanged:(GameStat
             db.withTransaction { reconcile() }
             val next=read(); state.value=next
             runCatching{onChanged(next)}
-            if(old.ledger.toSet()!=next.ledger.toSet()) events.emit(rewardEvent("A Lei do Norte foi aplicada",old,next))
+            // Só avisa perda líquida. Sem ninguém ouvindo (processo do app morto), a testemunha guarda o estado anterior
+            // e o próximo settle com a Jornada aberta mostra a queda.
+            val base=LawSnapshot.decode(witness.get())?:LawSnapshot.of(old)
+            val now=LawSnapshot.of(next)
+            when {
+                base==now -> witness.clear()
+                events.subscriptionCount.value>0 -> { events.emit(lawEvent(base,now)); witness.clear() }
+                else -> witness.put(base.encode())
+            }
         }
     }
     suspend fun setLaw(active:Boolean)=change(if(active)"A Lei do Norte foi aceita" else "A Lei do Norte foi suspensa"){
@@ -60,7 +68,7 @@ class GameRepository(private val db:GameDatabase,private val onChanged:(GameStat
         s=read()
         // 1.8 A Lei do Norte: marcador de ativação e sangria reconciliada (antes dos bônus de nível, que dependem do XP líquido).
         if(lawState(s.ledger)==null) d.reward(lawMarker(true,today()))
-        desiredBleeds(read(),today()).forEach{d.reward(it)}
+        read().let{cur->changedRows(desiredBleeds(cur,today()),cur.ledger).forEach{d.reward(it)}}
         s=read()
         s.ledger.filter{it.id.startsWith("level:")}.forEach{r -> if(r.id.substringAfter(':').toInt()>s.level) d.reward(r.copy(coins=0)) }
         for(level in 2..s.level) { val prior=s.ledger.find{it.id=="level:$level"}; d.reward(Reward("level:$level",coins=10,date=prior?.date?:today(),label="Nível $level")) }
@@ -1756,6 +1764,8 @@ class GameRepository(private val db:GameDatabase,private val onChanged:(GameStat
         s.appliedPlans.forEach{d.appliedPlan(it)}
         s.recurrenceRules.forEach{d.recurrenceRule(it)}
         s.focusSessions.forEach{d.focusSession(it)};s.focus?.let{d.focus(it.copy(elapsed=it.seconds(),startedAt=0,startedRealtimeMs=0L))}
+        // 1.8: uma Lei ativa restaurada recomeça hoje; o intervalo entre o backup e a restauração não sangra.
+        if(lawState(s.ledger)?.active==true) d.reward(lawMarker(true,today()))
     }
 }
 fun validatePlanningConfig(cfg:PlanningConfig){

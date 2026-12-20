@@ -74,7 +74,13 @@ fun desiredBleeds(s: GameState, today: String): List<Reward> {
             }
         }
     }
-    existing.values.filter { it.id !in out }.forEach { out[it.id] = it.copy(xp = 0, coins = 0) }
+    // Com a Lei ativa, uma perda gravada fica fixa mesmo se o dia deixar de ser programado (descanso retroativo,
+    // marcador re-datado na restauração); só a correção do registro a zera. Com a Lei suspensa, tudo zera.
+    existing.values.filter { it.id !in out }.forEach { r ->
+        val key = r.id.removePrefix(BLEED_PREFIX)
+        val corrected = s.records.any { it.habitId == key.substringBeforeLast('@') && it.date == key.substringAfterLast('@') && it.complete }
+        out[r.id] = if (law.active && !corrected) r else r.copy(xp = 0, coins = 0)
+    }
     return out.values.toList()
 }
 
@@ -116,4 +122,52 @@ fun rotLevel(s: GameState, today: String): Int {
     }
     if (longest >= 2) level = (level + 1).coerceAtMost(4)
     return level
+}
+
+
+/** Testemunha da Lei: guarda, entre processos, o estado anterior a uma sangria que ninguém viu. */
+interface LawWitness { fun get(): String?; fun put(value: String); fun clear() }
+class MemoryLawWitness : LawWitness {
+    private var v: String? = null
+    override fun get() = v
+    override fun put(value: String) { v = value }
+    override fun clear() { v = null }
+}
+
+/** Só as linhas desejadas que diferem do que já está gravado. */
+fun changedRows(desired: List<Reward>, existing: List<Reward>): List<Reward> {
+    val byId = existing.associateBy { it.id }
+    return desired.filter { byId[it.id] != it }
+}
+
+/** Maior nível já alcançado: as linhas `level:N` permanecem (com 0 moedas) depois de uma queda. */
+fun peakLevel(s: GameState): Int =
+    maxOf(s.level, s.ledger.filter { it.id.startsWith("level:") }.maxOfOrNull { it.id.substringAfter(':').toIntOrNull() ?: 0 } ?: 0)
+
+/** Retrato líquido usado para avisar uma sangria que aconteceu sem ninguém olhando. */
+data class LawSnapshot(val xp: Long, val coins: Long, val level: Int) {
+    fun encode() = "$xp,$coins,$level"
+    companion object {
+        fun of(s: GameState) = LawSnapshot(s.ledger.sumOf { it.xp }, s.rawCoins, s.level)
+        fun decode(v: String?) = v?.split(',')?.takeIf { it.size == 3 }?.let { (x, c, l) -> runCatching { LawSnapshot(x.toLong(), c.toLong(), l.toInt()) }.getOrNull() }
+    }
+}
+
+fun lawEvent(base: LawSnapshot, now: LawSnapshot) = GameEvent(
+    "A Lei do Norte foi aplicada",
+    highlights = if (now.level < base.level) listOf("O fio se rompe · Nível ${now.level}") else emptyList()
+)
+
+fun rhythmText(relaxed: Boolean, lawActive: Boolean): String =
+    if (relaxed && lawActive) "A jornada oferece hábitos ativos todos os dias. A Lei do Norte segue cobrando pela programação original, preservada no calendário."
+    else if (relaxed) "A jornada oferece hábitos ativos todos os dias, sem cobrança por atraso. A programação original é preservada no calendário."
+    else if (lawActive) "Dias não programados são descanso. Dias programados e não cumpridos sangram pela Lei do Norte."
+    else "Dias não programados são descanso. Nenhuma ausência remove XP, níveis ou conquistas."
+
+/** Testemunha persistente do app (SharedPreferences), para sobreviver ao processo morto à meia-noite. */
+class PrefsLawWitness(context: android.content.Context) : LawWitness {
+    private val prefs = context.getSharedPreferences("ascend_law", android.content.Context.MODE_PRIVATE)
+    override fun get(): String? = prefs.getString("witness", null)
+    override fun put(value: String) { prefs.edit().putString("witness", value).commit() }
+    override fun clear() { if (prefs.contains("witness")) prefs.edit().remove("witness").commit() }
 }

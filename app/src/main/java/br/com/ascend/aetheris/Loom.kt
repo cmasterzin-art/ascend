@@ -221,8 +221,10 @@ fun JourneyBar(s: GameState, day: String, onLosses: () -> Unit) {
             }
             Text("$current/$goal XP", color = nb.inkSecondary, style = MaterialTheme.typography.labelMedium)
         }
-        if (bleedXp < 0) Text(
-            "−${-bleedXp} XP · 7 dias", color = nb.accentEmber, style = MaterialTheme.typography.labelMedium,
+        // XP abaixo de zero não some: aparece como dívida, que os próximos ganhos pagam antes de encher a barra.
+        val owed = s.xpDebt
+        if (bleedXp < 0 || owed > 0) Text(
+            listOfNotNull(if (bleedXp < 0) "−${-bleedXp} XP · 7 dias" else null, if (owed > 0) "$owed XP em dívida" else null).joinToString(" · "), color = nb.accentEmber, style = MaterialTheme.typography.labelMedium,
             modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).wrapContentHeight()
                 .clickable(role = Role.Button, onClickLabel = "Abrir o Livro de Perdas", onClick = onLosses).padding(horizontal = 4.dp)
         )

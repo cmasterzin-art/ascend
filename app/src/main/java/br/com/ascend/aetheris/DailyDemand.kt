@@ -61,6 +61,9 @@ object Demands {
     /** Agenda os estágios restantes de hoje; fechar o dia cancela todos. */
     fun schedule(context: Context, s: GameState, times: List<LocalTime> = demandTimes(context), now: ZonedDateTime = ZonedDateTime.now()) {
         cancelAll(context)
+        if (lawState(s.ledger)?.active != true) {
+            context.getSystemService(NotificationManager::class.java)?.cancel(DEMAND_REQUEST); return
+        }
         if (openToday(s, now.toLocalDate().toString()).isEmpty()) return
         val alarms = context.getSystemService(AlarmManager::class.java)
         nextDemandTriggers(now, times).forEach { (stage, at) ->

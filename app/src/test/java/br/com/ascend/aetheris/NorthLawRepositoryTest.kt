@@ -16,6 +16,7 @@ import java.time.LocalDate
 class NorthLawRepositoryTest {
     private lateinit var db: GameDatabase
     private lateinit var repo: GameRepository
+    private val witness = MemoryLawWitness()
     private fun ago(n: Long) = LocalDate.parse(today()).minusDays(n).toString()
     private val h = Habit(id = "ler", name = "Ler", xp = 40, coins = 8, days = "1,2,3,4,5,6,7", created = ago(40))
     private fun state() = repo.state.value!!
@@ -24,7 +25,7 @@ class NorthLawRepositoryTest {
 
     @Before fun setUp() = runBlocking {
         db = Room.inMemoryDatabaseBuilder(RuntimeEnvironment.getApplication(), GameDatabase::class.java).allowMainThreadQueries().build()
-        repo = GameRepository(db); repo.refresh(); repo.create(Player(name = "Senua", heroClass = 1), listOf(h))
+        repo = GameRepository(db, witness = witness); repo.refresh(); repo.create(Player(name = "Senua", heroClass = 1), listOf(h))
     }
     @After fun tearDown() { db.close() }
     private suspend fun lawSince(days: Long) { db.dao().reward(lawMarker(true, ago(days))) }
@@ -110,5 +111,58 @@ class NorthLawRepositoryTest {
         val back = Backup.decode(Backup.encode(state()))
         assertEquals(bleedRows().toSet(), back.ledger.filter { it.id.startsWith("bleed:") }.toSet())
         assertNotNull(back.ledger.find { it.id == LAW_ID })
+    }
+
+    private suspend fun dropToLevelTwo() {
+        repo.habit(Habit(id = "forja", name = "Forja", xp = 400, coins = 0, days = "1,2,3,4,5,6,7", created = ago(40)))
+        repo.progress(h, today(), 1); val r = state().records.single { it.habitId == "ler" }
+        repo.progress(h, today(), 1, r.copy(xp = 300)); assertEquals(3, state().level)
+        record(h, ago(1)); lawSince(1)
+    }
+
+    @Test fun levelDropSettledWithoutListenerIsShownToNextListener() = runBlocking {
+        dropToLevelTwo()
+        repo.settle()  // ninguém ouvindo: o processo do app estava morto
+        assertEquals(2, state().level)
+        val fresh = GameRepository(db, witness = witness); fresh.refresh()
+        val got = mutableListOf<GameEvent>()
+        val job = launch(Dispatchers.Unconfined) { fresh.events.collect { got += it } }
+        fresh.settle(); fresh.settle(); job.cancel()
+        assertEquals(1, got.size)
+        assertTrue(got.single().highlights.contains("O fio se rompe · Nível 2"))
+    }
+
+    @Test fun settleWithoutNetLossEmitsNothing() = runBlocking {
+        repo.progress(h, ago(1), h.target)
+        val got = mutableListOf<GameEvent>()
+        val job = launch(Dispatchers.Unconfined) { repo.events.collect { got += it } }
+        lawSince(1); repo.settle(); job.cancel()
+        assertEquals(1, bleedRows().size); assertEquals(0L, bleedXp())
+        assertTrue(got.isEmpty())
+    }
+
+    @Test fun restOnPastDayKeepsFrozenBleed() = runBlocking {
+        db.dao().player(state().player!!.copy(created = ago(40)))
+        lawSince(2); repo.settle(); assertEquals(-50L, bleedXp())
+        repo.rest(ago(1), true)
+        assertEquals(-50L, bleedXp())
+    }
+
+    @Test fun importingActiveMarkerReDatesItWithoutBleedingTheGap() = runBlocking {
+        lawSince(2); repo.settle(); assertEquals(-50L, bleedXp())
+        val old = state().copy(ledger = state().ledger.map { if (it.id == LAW_ID) lawMarker(true, ago(10)) else it })
+        repo.importState(old)
+        assertEquals(LawState(true, today()), lawState(state().ledger))
+        assertEquals(-50L, bleedXp()); assertEquals(2, bleedRows().size)
+    }
+
+    @Test fun xpBelowZeroIsShownAsDebt() = runBlocking {
+        lawSince(1); repo.settle()
+        assertEquals(0L, state().xp); assertEquals(20L, state().xpDebt)
+    }
+
+    @Test fun unchangedBleedRowsAreNotRewritten() {
+        val a = Reward("bleed:a@1", xp = -10); val b = Reward("bleed:b@1", xp = -5)
+        assertEquals(listOf(b.copy(xp = 0)), changedRows(listOf(a, b.copy(xp = 0)), listOf(a, b)))
     }
 }

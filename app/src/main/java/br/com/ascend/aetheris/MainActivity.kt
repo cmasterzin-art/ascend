@@ -1,5 +1,7 @@
 package br.com.ascend.aetheris
 
+import kotlinx.coroutines.flow.onSubscription
+
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
@@ -72,7 +74,7 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
     LaunchedEffect(route){if(route=="weekly")audio.play("page")}
     val snack=remember{SnackbarHostState()}
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(!granted)vm.error.value="As notificações estão desativadas pelo Android. Você pode ativá-las nas configurações do aparelho."}
-    LaunchedEffect(Unit){vm.repo.events.collect{event->effectFor(event)?.let{audio.play(it)};if(event.highlights.isNotEmpty())levelup=event else {snack.currentSnackbarData?.dismiss();launch{snack.showSnackbar(rewardSummary(event).ifBlank{event.message},withDismissAction=true,duration=SnackbarDuration.Short)}}}}
+    LaunchedEffect(Unit){vm.repo.events.onSubscription{launch{runCatching{vm.repo.settle()}}}.collect{event->effectFor(event)?.let{audio.play(it)};if(event.highlights.isNotEmpty())levelup=event else {snack.currentSnackbarData?.dismiss();launch{snack.showSnackbar(rewardSummary(event).ifBlank{event.message},withDismissAction=true,duration=SnackbarDuration.Short)}}}}
     LaunchedEffect(s?.habits,s?.restDays,s?.plans){s?.let{Reminders.sync(context,it.habits,it.restDates,it.plans)}}
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle){val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_RESUME)vm.run{vm.repo.settle();vm.repo.reconcileFocusTimer()}};lifecycle.addObserver(observer);onDispose{lifecycle.removeObserver(observer)}}
@@ -220,8 +222,7 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
             NorthbornEditorialHeader("Ritmo de jornada")
             Toggle("Modo livre de cobrança de frequência", relaxed, { vm.setting("relaxed", it) })
             Text(
-                if(relaxed)"A jornada oferece hábitos ativos todos os dias, sem cobrança por atraso. A programação original é preservada no calendário."
-                else if(lawState(s.ledger)?.active==true)"Dias não programados são descanso. Dias programados e não cumpridos sangram pela Lei do Norte." else "Dias não programados são descanso. Nenhuma ausência remove XP, níveis ou conquistas.",
+                rhythmText(relaxed, lawState(s.ledger)?.active==true),
                 color = nb.inkSecondary, fontSize = 13.sp, lineHeight = 19.sp
             )
             Text("Os widgets seguem os dias programados, mesmo no modo livre. Para descanso temporário, pause o hábito no Livro de hábitos.", color = nb.inkTertiary, fontSize = 12.sp, lineHeight = 18.sp)

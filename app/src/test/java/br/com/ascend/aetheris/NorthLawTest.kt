@@ -106,3 +106,16 @@ class NorthLawTest {
         assertEquals(1.0, bleedFactor(2), 0.0); assertEquals(1.0, bleedFactor(9), 0.0)
     }
 }
+
+class LevelDropMemoryTest {
+    @Test fun levelDropKeepsMilestonesRegionsAndTitles() {
+        // Nível 5 alcançado no passado; bônus retirado (coins = 0) e XP atual de volta ao nível 1.
+        val ledger = (2..5).map { Reward("level:$it", coins = 0, date = "2026-11-0$it", label = "Nível $it") }
+        val s = GameState(player = Player(name = "Senua", created = "2026-11-01"), ledger = ledger)
+        assertEquals(1, s.level); assertEquals(5, peakLevel(s))
+        val ids = hallMemories(s).map { it.id }
+        assertTrue("level:5" in ids)
+        assertTrue("region:2" in ids)   // regionLevels[2] = 5
+        assertTrue("title:5" in ids)
+    }
+}
