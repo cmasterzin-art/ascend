@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.WidgetLoomTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T23:00:45" hostname="runnervmee2he" time="0.426">
+  <properties/>
+  <testcase name="widgetShowsCountAndRotLabel" classname="br.com.ascend.aetheris.WidgetLoomTest" time="0.127"/>
+  <testcase name="captureWidgetLight" classname="br.com.ascend.aetheris.WidgetLoomTest" time="0.13"/>
+  <testcase name="loomBitmapHasRequestedSize" classname="br.com.ascend.aetheris.WidgetLoomTest" time="0.02"/>
+  <testcase name="captureWidgetDark" classname="br.com.ascend.aetheris.WidgetLoomTest" time="0.047"/>
+  <testcase name="widgetUpdateRunsSettle" classname="br.com.ascend.aetheris.WidgetLoomTest" time="0.102"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

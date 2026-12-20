@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.com.ascend.aetheris.MimirAndArchetypesUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-23T22:04:21" hostname="runnervm0hi8g" time="21.304">
+<testsuite name="br.com.ascend.aetheris.MimirAndArchetypesUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:55:21" hostname="runnervmee2he" time="22.084">
   <properties/>
-  <testcase name="mimirLibraryNotebookPageAndSpacedReviewFlow" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="7.523"/>
-  <testcase name="mimirNarrow320DpLightThemeLargeTextAndMinimalModeStayReadable" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="6.345"/>
-  <testcase name="heroSpecializationsAndExpandedSkillTreeFlow" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="7.436"/>
+  <testcase name="mimirLibraryNotebookPageAndSpacedReviewFlow" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="7.693"/>
+  <testcase name="mimirNarrow320DpLightThemeLargeTextAndMinimalModeStayReadable" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="6.68"/>
+  <testcase name="heroSpecializationsAndExpandedSkillTreeFlow" classname="br.com.ascend.aetheris.MimirAndArchetypesUiTest" time="7.711"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

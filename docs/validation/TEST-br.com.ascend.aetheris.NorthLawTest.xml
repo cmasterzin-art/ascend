@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.NorthLawTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:55:48" hostname="runnervmee2he" time="0.009">
+  <properties/>
+  <testcase name="rotLevelThresholds" classname="br.com.ascend.aetheris.NorthLawTest" time="0.006"/>
+  <testcase name="noLawNoBleed" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="missedDaysEscalate" classname="br.com.ascend.aetheris.NorthLawTest" time="0.001"/>
+  <testcase name="bleedFactorSteps" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="restDaysPausedArchivedDeletedNeverBleed" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="partialProgressBleedsRemainder" classname="br.com.ascend.aetheris.NorthLawTest" time="0.001"/>
+  <testcase name="inactiveLawZeroesEveryBleed" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="markerRoundTrips" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="completedDayIsZeroAndResetsEscalation" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="existingNonZeroBleedKeepsItsValues" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <testcase name="nothingBeforeLawSinceOrHabitCreated" classname="br.com.ascend.aetheris.NorthLawTest" time="0.001"/>
+  <testcase name="pendingLossForToday" classname="br.com.ascend.aetheris.NorthLawTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

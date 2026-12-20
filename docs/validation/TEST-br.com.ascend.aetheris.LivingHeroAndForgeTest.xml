@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.com.ascend.aetheris.LivingHeroAndForgeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-23T22:03:19" hostname="runnervm0hi8g" time="1.535">
+<testsuite name="br.com.ascend.aetheris.LivingHeroAndForgeTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:54:03" hostname="runnervmee2he" time="7.792">
   <properties/>
-  <testcase name="roomMigration8To9PreservesExistingDataAndCreatesEquipmentLoadoutsTable" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.249"/>
-  <testcase name="livingPortraitCoversAllItemsAndAll10SpecializationsWithoutMutatingState" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.041"/>
-  <testcase name="bug162ArchivingCompletedPathTasksPreservesExpeditionCreditWhileReopeningOrDeletingRemovesIt" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.276"/>
-  <testcase name="bug161FocusExpeditionEnforces5MinMinimumWhilePreservingLegacyClaims" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.372"/>
-  <testcase name="studioGuardAndThreeLoadoutsSaveRenameApplyMissingItemsAndClear" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.223"/>
-  <testcase name="darianForgeRecipesStagesEconomyExclusivityAndConcurrentIdempotency" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.244"/>
-  <testcase name="backupV11RoundTripBackwardCompatibleV10AndAtomicRollbackOnCorruptLoadout" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.128"/>
+  <testcase name="roomMigration8To9PreservesExistingDataAndCreatesEquipmentLoadoutsTable" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="5.356"/>
+  <testcase name="livingPortraitCoversAllItemsAndAll10SpecializationsWithoutMutatingState" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.103"/>
+  <testcase name="bug162ArchivingCompletedPathTasksPreservesExpeditionCreditWhileReopeningOrDeletingRemovesIt" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.513"/>
+  <testcase name="bug161FocusExpeditionEnforces5MinMinimumWhilePreservingLegacyClaims" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.907"/>
+  <testcase name="studioGuardAndThreeLoadoutsSaveRenameApplyMissingItemsAndClear" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.4"/>
+  <testcase name="darianForgeRecipesStagesEconomyExclusivityAndConcurrentIdempotency" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.277"/>
+  <testcase name="backupV11RoundTripBackwardCompatibleV10AndAtomicRollbackOnCorruptLoadout" classname="br.com.ascend.aetheris.LivingHeroAndForgeTest" time="0.236"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

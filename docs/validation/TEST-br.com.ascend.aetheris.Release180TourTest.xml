@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.Release180TourTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:58:38" hostname="runnervmee2he" time="16.199">
+  <properties/>
+  <testcase name="lightJourneyAndIntro" classname="br.com.ascend.aetheris.Release180TourTest" time="3.195"/>
+  <testcase name="narrowJourneyLargeText" classname="br.com.ascend.aetheris.Release180TourTest" time="3.089"/>
+  <testcase name="darkTourWithLossesSettingsAndModules" classname="br.com.ascend.aetheris.Release180TourTest" time="3.799"/>
+  <testcase name="levelDropDialog" classname="br.com.ascend.aetheris.Release180TourTest" time="3.054"/>
+  <testcase name="minimalJourney" classname="br.com.ascend.aetheris.Release180TourTest" time="3.062"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

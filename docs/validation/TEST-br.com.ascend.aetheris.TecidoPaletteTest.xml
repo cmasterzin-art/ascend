@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.TecidoPaletteTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T23:00:13" hostname="runnervmee2he" time="0.008">
+  <properties/>
+  <testcase name="contrastIsSymmetricAndBounded" classname="br.com.ascend.aetheris.TecidoPaletteTest" time="0.006"/>
+  <testcase name="madderIsTheLossAndActionColor" classname="br.com.ascend.aetheris.TecidoPaletteTest" time="0.001"/>
+  <testcase name="inkContrastAA" classname="br.com.ascend.aetheris.TecidoPaletteTest" time="0.0"/>
+  <testcase name="accentsReadableOnSurfaces" classname="br.com.ascend.aetheris.TecidoPaletteTest" time="0.0"/>
+  <testcase name="noMetalPlatesInSharedControls" classname="br.com.ascend.aetheris.TecidoPaletteTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

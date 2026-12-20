@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.NorthLawRepositoryTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:55:43" hostname="runnervmee2he" time="4.456">
+  <properties/>
+  <testcase name="importingBackupWithoutMarkerDoesNotBleedHistory" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="2.821"/>
+  <testcase name="firstReconcileCreatesActiveMarkerDatedToday" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.091"/>
+  <testcase name="xpBelowZeroIsShownAsDebt" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.11"/>
+  <testcase name="settleWithoutNetLossEmitsNothing" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.202"/>
+  <testcase name="unchangedBleedRowsAreNotRewritten" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.064"/>
+  <testcase name="scheduleChangeMidWindowUsesOldDays" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.129"/>
+  <testcase name="importingActiveMarkerReDatesItWithoutBleedingTheGap" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.091"/>
+  <testcase name="longAbsenceEmitsSingleSummaryEvent" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.095"/>
+  <testcase name="levelCanDropAndLevelBonusIsWithdrawn" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.136"/>
+  <testcase name="levelDropSettledWithoutListenerIsShownToNextListener" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.172"/>
+  <testcase name="disableZeroesAndReenableIsNotRetroactive" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.091"/>
+  <testcase name="correctingPastDayZeroesItsBleed" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.065"/>
+  <testcase name="coinsGoNegativeAsDebt" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.057"/>
+  <testcase name="settleBleedsMissedDaysOnceAndIsIdempotent" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.112"/>
+  <testcase name="backupRoundTripKeepsBleedRows" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.15"/>
+  <testcase name="restOnPastDayKeepsFrozenBleed" classname="br.com.ascend.aetheris.NorthLawRepositoryTest" time="0.067"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

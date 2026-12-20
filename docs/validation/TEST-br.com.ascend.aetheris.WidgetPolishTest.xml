@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.com.ascend.aetheris.WidgetPolishTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-23T22:09:04" hostname="runnervm0hi8g" time="0.675">
+<testsuite name="br.com.ascend.aetheris.WidgetPolishTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-20T23:00:47" hostname="runnervmee2he" time="3.794">
   <properties/>
-  <testcase name="compactEmptyAndUnconfiguredStatesFitSmallHeight" classname="br.com.ascend.aetheris.WidgetPolishTest" time="0.224"/>
-  <testcase name="longNamesKeepOneAccessibleActionAndCompletionFeedback" classname="br.com.ascend.aetheris.WidgetPolishTest" time="0.451"/>
+  <testcase name="compactEmptyAndUnconfiguredStatesFitSmallHeight" classname="br.com.ascend.aetheris.WidgetPolishTest" time="3.442"/>
+  <testcase name="longNamesKeepOneAccessibleActionAndCompletionFeedback" classname="br.com.ascend.aetheris.WidgetPolishTest" time="0.352"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

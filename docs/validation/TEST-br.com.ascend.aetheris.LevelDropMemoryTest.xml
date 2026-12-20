@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.LevelDropMemoryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:54:02" hostname="runnervmee2he" time="0.109">
+  <properties/>
+  <testcase name="levelDropKeepsMilestonesRegionsAndTitles" classname="br.com.ascend.aetheris.LevelDropMemoryTest" time="0.109"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

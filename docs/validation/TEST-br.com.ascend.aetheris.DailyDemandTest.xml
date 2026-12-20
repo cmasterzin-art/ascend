@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.DailyDemandTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:53:05" hostname="runnervmee2he" time="0.481">
+  <properties/>
+  <testcase name="invalidTimesFallBackToDefaults" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.028"/>
+  <testcase name="noDemandAlarmsWhileLawIsOff" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.062"/>
+  <testcase name="noPendingHabitsMeansNoDemand" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.05"/>
+  <testcase name="triggersSkipPastTimes" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.064"/>
+  <testcase name="rhythmCopyFollowsLawEvenInRelaxedMode" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.06"/>
+  <testcase name="lastStageWithoutLawHasNoAmount" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.062"/>
+  <testcase name="receiverDoesNotNotifyWhenDayClosed" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.106"/>
+  <testcase name="stageCopy" classname="br.com.ascend.aetheris.DailyDemandTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
