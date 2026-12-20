@@ -17,7 +17,7 @@ import java.security.MessageDigest
 val Context.preferences by preferencesDataStore("ascend_settings")
 class AscendApp:Application(){
     val database by lazy { Room.databaseBuilder(this,GameDatabase::class.java,"ascend.db").addMigrations(MIGRATION_1_2,MIGRATION_2_3,MIGRATION_3_4,MIGRATION_4_5,MIGRATION_5_6,MIGRATION_6_7,MIGRATION_7_8,MIGRATION_8_9,MIGRATION_9_10,MIGRATION_10_11).build() }
-    val repository by lazy { GameRepository(database){s->HabitWidget.refresh(this,s)} }
+    val repository by lazy { GameRepository(database){s->HabitWidget.refresh(this,s);runCatching{Demands.schedule(this,s);DaySettle.schedule(this)}} }
 }
 data class GameEvent(val message:String,val level:Int=0,val xp:Long=0,val coins:Long=0,val points:List<Long> = emptyList(),val highlights:List<String> = emptyList())
 class GameRepository(private val db:GameDatabase,private val onChanged:(GameState)->Unit={}){
