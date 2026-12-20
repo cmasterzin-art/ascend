@@ -50,7 +50,7 @@ import java.util.Locale
 @Composable fun currentDay(): String = currentLocalMinute().toLocalDate().toString()
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={}){
+@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={},onLosses:()->Unit={}){
  val now=currentLocalMinute();val day=now.toLocalDate().toString();val rested=day in s.restDates
  val due=if(relaxed&&!rested)s.habits.filter{!it.deleted&&!it.archived&&!it.paused}.sortedBy{it.position} else s.due(day)
  val done=due.count{s.record(it.id,day)?.complete==true};var pendingOnly by remember{mutableStateOf(false)};var detail by remember{mutableStateOf<Habit?>(null)}
@@ -64,6 +64,7 @@ import java.util.Locale
    if (s.focus != null) listState.scrollToItem(0)
   }
   val nb = LocalNorthborn.current
+  val loom = remember(s, day, relaxed) { loomRows(s, day, relaxed = relaxed) }
   EngravedBackdrop {
    androidx.compose.foundation.lazy.LazyColumn(
        Modifier.fillMaxSize().testTag("journey_list").semantics{contentDescription="Central da Jornada"},
@@ -72,12 +73,15 @@ import java.util.Locale
        verticalArrangement=Arrangement.spacedBy(11.dp)
    ){
     s.focus?.let { focus -> item(key="active-focus") { FocusCard(focus,s,vm) } }
-    item {
-     Column {
-      CompactHero(s, day, onPortrait)
-      DayLedger(done, due.size, rested, relaxed)
-     }
+    item(key="journey-bar") { JourneyBar(s, day, onLosses) }
+    item(key="loom") {
+     val context = androidx.compose.ui.platform.LocalContext.current
+     val last = remember(context) { demandTimes(context).last() }
+     Loom(loom, loomFooter(done, due.size, last.takeIf { now.toLocalTime() < it }),
+      onWeave = { h -> vm.run { vm.repo.progress(h, day, 1) } },
+      onOpen = { h -> onProgress(h, s.record(h.id, day)) })
     }
+    item { CompactHero(s, day, onPortrait) }
     item {
      Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       listOf(
@@ -147,7 +151,7 @@ import java.util.Locale
    }
    val visible=due.filter{!pendingOnly||s.record(it.id,day)?.complete!=true}.sortedBy{s.record(it.id,day)?.complete==true}
    if(visible.isEmpty())item{Empty(if(rested)"Este dia está reservado para descanso. Seus registros e recompensas anteriores continuam guardados." else if(due.isEmpty())"Nenhum hábito para hoje. Abra o Planejador ou crie seu primeiro passo." else "Tudo feito por hoje. Aetheris pode esperar pelo seu próximo passo.")}
-   items(visible.size,key={visible[it].id}){i->val h=visible[i];HabitCard(h,s.record(h.id,day),{if(h.type==0&&s.record(h.id,day)?.complete!=true)vm.run{vm.repo.progress(h,day,1)}else onProgress(h,s.record(h.id,day))},{detail=h},{onFocus(h)},editorial = true)}
+   items(visible.size,key={visible[it].id}){i->val h=visible[i];HabitCard(h,s.record(h.id,day),{if(h.type==0&&s.record(h.id,day)?.complete!=true)vm.run{vm.repo.progress(h,day,1)}else onProgress(h,s.record(h.id,day))},{detail=h},{onFocus(h)},editorial = true,strip=loom.find{it.habit.id==h.id})}
    item{WeekStrip(s,day)}
    item{
     Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
