@@ -78,18 +78,18 @@ fun loomFooter(done: Int, total: Int, lastDemand: LocalTime?): String = when {
     else -> "$done de $total · a névoa chega à meia-noite"
 }
 
-private data class LoomInk(val thread: Color, val cut: Color, val rest: Color, val idle: Color, val rot: Color)
+private data class LoomInk(val thread: Color, val cut: Color, val rest: Color, val idle: Color, val rot: Color, val stainAlpha: Float)
 
 @Composable
 private fun loomInk(): LoomInk {
     val nb = LocalNorthborn.current
-    return LoomInk(nb.inkPrimary, nb.accentEmber, nb.inkTertiary, nb.hairline, nb.rot)
+    return LoomInk(nb.inkPrimary, nb.accentEmber, nb.inkTertiary, nb.hairline, nb.rot, if (nb.dark) .6f else .3f)
 }
 
 /** Desenha um ponto da trama numa caixa [size] com origem em [at]. */
 private fun DrawScope.weaveCell(cell: LoomCell, at: Offset, size: Float, color: Color, ink: LoomInk) {
     val c = Offset(at.x + size / 2, at.y + size / 2)
-    if (cell.stain > 0f) drawCircle(ink.rot.copy(alpha = (cell.stain * 0.6f).coerceIn(0f, 1f)), radius = size * 0.72f, center = c)
+    if (cell.stain > 0f) drawCircle(ink.rot.copy(alpha = (cell.stain * ink.stainAlpha).coerceIn(0f, 1f)), radius = size * 0.72f, center = c)
     val pad = size * 0.14f
     val w = size - 2 * pad
     val stroke = (size * 0.12f).coerceAtLeast(1f)
