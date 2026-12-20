@@ -39,6 +39,7 @@ val sagaModels=listOf(
 fun rewardEvent(message:String,old:GameState,next:GameState):GameEvent{
  val highlights=mutableListOf<String>()
  if(next.level>old.level)highlights+="Nível ${next.level} alcançado"
+ if(next.level<old.level)highlights+="O fio se rompe · Nível ${next.level}"
  next.achievements.filter{a->old.achievements.none{it.id==a.id}}.forEach{a->val def=achievementDefs.first{it.id==a.id};if(def.rarity!="Comum")highlights+="${def.rarity}: ${def.name}"}
  next.assets.filter{a->a.kind!="memory"&&old.assets.none{it.id==a.id&&it.stage==a.stage}}.forEach{a->when{a.kind=="building"->{val i=a.id.substringAfter(':').toInt();highlights+="${buildings[i]} · etapa ${a.stage}/2 · ${a.stage*30} Fragmentos utilizados"};a.kind=="skill"->highlights+="Habilidade: ${skillDefs.first{a.id=="skill:${it.id}"}.name}";a.id.startsWith("collection:")->legendaryCollectionById(a.id.removePrefix("collection:"))?.let{highlights+="Coleção Lendária: ${it.name} · Título '${it.rewardTitle}'"};a.id in forgeItemIds&&a.stage>FORGE_STAGE_FORGED->shopItems.find{it.id==a.id}?.let{highlights+="Aprimoramento: ${it.name} · ${forgeUpgradeStageDef(a.stage).name}"};else->shopItems.find{it.id==a.id}?.let{highlights+="Artefato: ${it.name}"}}}
  next.claims.filter{c->old.claims.none{it.id==c.id}}.forEach{c->highlights+="${if(expeditionRef(c.questId)!=null)"Expedição" else if(c.sagaStart.isNotBlank())"Saga" else "Missão"} resgatada: ${next.quests.find{it.id==c.questId}?.name}"}

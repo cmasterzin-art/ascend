@@ -35,6 +35,20 @@ class GameRepository(private val db:GameDatabase,private val onChanged:(GameStat
             events.emit(rewardEvent(message,old,next))
         }
     }
+    /** Reaplica a Lei do Norte (virada do dia, retorno ao app, widget). Só emite evento quando o ledger mudou. */
+    suspend fun settle(){
+        lock.withLock {
+            val old=read()
+            db.withTransaction { reconcile() }
+            val next=read(); state.value=next
+            runCatching{onChanged(next)}
+            if(old.ledger.toSet()!=next.ledger.toSet()) events.emit(rewardEvent("A Lei do Norte foi aplicada",old,next))
+        }
+    }
+    suspend fun setLaw(active:Boolean)=change(if(active)"A Lei do Norte foi aceita" else "A Lei do Norte foi suspensa"){
+        val current=lawState(d.ledger())
+        d.reward(lawMarker(active,if(active||current==null) today() else current.since))
+    }
     private suspend fun reconcile(){
         var s=read()
         // Claims are re-evaluated against habit records, never against their own rewards.
@@ -43,6 +57,10 @@ class GameRepository(private val db:GameDatabase,private val onChanged:(GameStat
             val valid=validClaim(claim,s)
             d.reward(Reward("quest:${claim.id}",if(valid) claim.xp.toLong() else 0,if(valid) claim.coins.toLong() else 0,date=claim.date,label="Missão · ${q.name}"))
         }
+        s=read()
+        // 1.8 A Lei do Norte: marcador de ativação e sangria reconciliada (antes dos bônus de nível, que dependem do XP líquido).
+        if(lawState(s.ledger)==null) d.reward(lawMarker(true,today()))
+        desiredBleeds(read(),today()).forEach{d.reward(it)}
         s=read()
         s.ledger.filter{it.id.startsWith("level:")}.forEach{r -> if(r.id.substringAfter(':').toInt()>s.level) d.reward(r.copy(coins=0)) }
         for(level in 2..s.level) { val prior=s.ledger.find{it.id=="level:$level"}; d.reward(Reward("level:$level",coins=10,date=prior?.date?:today(),label="Nível $level")) }
