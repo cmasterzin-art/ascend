@@ -281,7 +281,7 @@ class PathsAndAgendaUiTest {
         }
         compose.waitForIdle()
 
-        compose.onNodeWithText("Caminhos").performScrollTo().performClick()
+        compose.onNodeWithTag("journey_list").performScrollToNode(hasText("Caminhos"));compose.onNodeWithText("Caminhos").performScrollTo().performClick()
         compose.onNodeWithTag("paths_list").performScrollToNode(hasText("Forjar o Guia Nórdico"))
         compose.onNodeWithText("Forjar o Guia Nórdico").assertIsDisplayed()
         shot("caminhos-320-170")

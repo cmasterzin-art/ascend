@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -50,7 +51,7 @@ import java.util.Locale
 @Composable fun currentDay(): String = currentLocalMinute().toLocalDate().toString()
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={},onLosses:()->Unit={}){
+@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={},onLosses:()->Unit={},onLawAccepted:()->Unit={},onLawSettings:()->Unit={}){
  val now=currentLocalMinute();val day=now.toLocalDate().toString();val rested=day in s.restDates
  val due=if(relaxed&&!rested)s.habits.filter{!it.deleted&&!it.archived&&!it.paused}.sortedBy{it.position} else s.due(day)
  val done=due.count{s.record(it.id,day)?.complete==true};var pendingOnly by remember{mutableStateOf(false)};var detail by remember{mutableStateOf<Habit?>(null)}
@@ -66,6 +67,7 @@ import java.util.Locale
   val nb = LocalNorthborn.current
   val loom = remember(s, day, relaxed) { loomRows(s, day, relaxed = relaxed) }
   val rot = remember(s, day) { rotLevel(s, day) }
+  val lawIntroSeen by vm.lawIntroSeen.collectAsStateWithLifecycle()
   val appearance = LocalAppearance.current
   EngravedBackdrop {
    androidx.compose.foundation.lazy.LazyColumn(
@@ -90,6 +92,7 @@ import java.util.Locale
      }
     }
     item { CompactHero(s, day, onPortrait) }
+    if (!lawIntroSeen) item(key="law-intro") { LawIntro({ vm.setting("law_intro_seen", true); onLawAccepted() }, onLawSettings) }
     item {
      Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       listOf(

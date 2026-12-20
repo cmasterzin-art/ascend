@@ -281,7 +281,9 @@ class NorthbornUiReforgeTest {
                 }
             }
         }
+        compose.onNodeWithTag("journey_list").performScrollToNode(hasText("Seus próximos passos"))
         compose.onNodeWithText("Seus próximos passos").assertExists()
+        compose.onNodeWithTag("journey_list").performScrollToIndex(0)
         shot("01-jornada")
 
         // 02. Barra de navegação inferior e transição de contexto (aba Herói / Mundo / Missões)

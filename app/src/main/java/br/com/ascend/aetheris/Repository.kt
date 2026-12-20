@@ -1976,6 +1976,7 @@ class GameViewModel(app:Application):AndroidViewModel(app){
     val soundVolume=app.preferences.data.map{it[floatPreferencesKey("sound_volume")]?:.35f}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),.35f)
     fun volume(value:Float)=run{getApplication<Application>().preferences.edit{it[floatPreferencesKey("sound_volume")]=value.coerceIn(0f,1f)}}
     val narrativeNames=app.preferences.data.map{it[booleanPreferencesKey("narrative_names")]?:false}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),false)
+    val lawIntroSeen=app.preferences.data.map{it[booleanPreferencesKey("law_intro_seen")]?:false}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),true)
     val catalogInterests=app.preferences.data.map{it[stringSetPreferencesKey("catalog_interests")]?:emptySet()}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),emptySet())
     val dismissedSuggestions=app.preferences.data.map{it[stringSetPreferencesKey("catalog_dismissed")]?:emptySet()}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),emptySet())
     val codexFavorites=app.preferences.data.map{it[stringSetPreferencesKey("codex_favorite_runes")]?:emptySet()}.stateIn(viewModelScope,SharingStarted.WhileSubscribed(5000),emptySet())
