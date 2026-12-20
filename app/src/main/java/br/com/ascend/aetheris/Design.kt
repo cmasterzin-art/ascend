@@ -156,7 +156,7 @@ fun Panel(modifier: Modifier = Modifier, accent: Color = LocalNorthborn.current.
 
 @Composable
 fun Page(chapter: NorthbornChapter = NorthbornChapter.Utility, content: @Composable ColumnScope.() -> Unit) {
-    Box(Modifier.fillMaxSize().chapterBackdrop(chapter)) {
+    Box(Modifier.fillMaxSize().chapterBackdrop(chapter).wovenGround(LocalNorthborn.current, LocalAppearance.current.minimal)) {
         PageColumn(content)
     }
 }

@@ -57,51 +57,57 @@ data class NorthbornPalette(
     val hairline: Color,
     val hairlineStrong: Color,
     val onAccent: Color,
-    val dark: Boolean
+    val dark: Boolean,
+    val rot: Color = Color(0xFF1E2A1C)
 ) {
     val inkMuted: Color get() = inkTertiary
 }
 
+// 1.8 · Tecido das Nornas: lã crua escura, tintas da era viking (garança, pastel, lírio-dos-tintureiros), osso e mofo.
+// Os nomes dos campos são históricos; os papéis mudaram: accentEmber = garança (perda e ação primária),
+// accentFjord = pastel/woad (informação), accentBronze = weld/ocre (moedas, conquista, seleção), accentPatina = líquen (dia tecido).
 val NorthbornDarkPalette = NorthbornPalette(
-    canvas = Color(0xFF111418),          // Deep Fjord Charcoal
-    surfaceBase = Color(0xFF181C21),     // Matte Forged Iron
-    surfaceElevated = Color(0xFF20252C), // Brushed Slate
-    surfaceDocument = Color(0xFF1C1A16), // Aged Smoked Oak / Dark Vellum
-    surfaceTinted = Color(0xFF161B22),   // Fjord Night Slate
-    inkPrimary = Color(0xFFF1ECE2),      // Unbleached Ivory
-    inkSecondary = Color(0xFFA9B2BC),    // Weathered Pewter
-    inkTertiary = Color(0xFF7D8692),     // Ash Stone
-    accentBronze = Color(0xFFC5A26E),    // Aged Burnished Bronze
-    accentPaleGold = Color(0xFFE3C896),  // Pale Nordic Gold (ceremonial)
-    accentSilver = Color(0xFFBAC5D1),    // Oxidized Silver
-    accentFjord = Color(0xFF86A7C7),     // Boreal Fjord Blue
-    accentPatina = Color(0xFF85AB91),    // Verdigris Patina Green
-    accentEmber = Color(0xFFCF8074),     // Muted Forge Ember
-    hairline = Color(0xFF262B33),        // Quiet architectural seam
-    hairlineStrong = Color(0xFF39414D),  // Crisp structural border
+    canvas = Color(0xFF15120F),          // Lã crua carvão
+    surfaceBase = Color(0xFF1C1814),     // Feltro escuro
+    surfaceElevated = Color(0xFF252019), // Lã batida
+    surfaceDocument = Color(0xFF201B15), // Couro curtido
+    surfaceTinted = Color(0xFF1A1B1C),   // Lã tingida de pastel, quase negra
+    inkPrimary = Color(0xFFE6DDCB),      // Osso
+    inkSecondary = Color(0xFFA89E8C),    // Linho cinza
+    inkTertiary = Color(0xFF857A6A),     // Cinza de cinzas
+    accentBronze = Color(0xFFC49A45),    // Weld / ocre
+    accentPaleGold = Color(0xFFE0C27E),  // Weld claro (cerimonial)
+    accentSilver = Color(0xFFB9B2A6),    // Osso envelhecido
+    accentFjord = Color(0xFF6F8FAE),     // Pastel / woad
+    accentPatina = Color(0xFF7E9A6A),    // Líquen
+    accentEmber = Color(0xFFB5432F),     // Garança (sangue)
+    hairline = Color(0xFF2B251E),        // Fio de trama
+    hairlineStrong = Color(0xFF3E352B),  // Costura
     onAccent = Color(0xFF14110D),
-    dark = true
+    dark = true,
+    rot = Color(0xFF1E2A1C)              // Mofo
 )
 
 val NorthbornLightPalette = NorthbornPalette(
-    canvas = Color(0xFFF3EEE4),          // Warm Unbleached Linen
-    surfaceBase = Color(0xFFFAF7F0),     // Archival Ivory Paper
-    surfaceElevated = Color(0xFFEBE4D7), // Pale Carved Oak
-    surfaceDocument = Color(0xFFF7F0E2), // Manuscript Vellum
-    surfaceTinted = Color(0xFFEAEFF2),   // Cold Mineral Mist
-    inkPrimary = Color(0xFF1D2127),      // Iron-Gall Ink
-    inkSecondary = Color(0xFF4F5863),    // Weathered Slate Ink
-    inkTertiary = Color(0xFF747D88),     // Muted Ash
-    accentBronze = Color(0xFF825D2B),    // Deep Burnished Bronze (AAA on linen)
-    accentPaleGold = Color(0xFF694B20),  // Dark Ceremonial Bronze
-    accentSilver = Color(0xFF505D6B),    // Forged Pewter
-    accentFjord = Color(0xFF2B5678),     // Deep Fjord Blue
-    accentPatina = Color(0xFF286446),    // Nordic Pine Patina
-    accentEmber = Color(0xFF9A4034),     // Iron-Oxide Red
-    hairline = Color(0xFFDAD2C3),        // Quiet archival rule
-    hairlineStrong = Color(0xFFB9AFA0),  // Crisp linen seam
-    onAccent = Color(0xFFFAF7F0),
-    dark = false
+    canvas = Color(0xFFEFE8DA),          // Linho cru
+    surfaceBase = Color(0xFFF7F2E7),     // Linho alvejado
+    surfaceElevated = Color(0xFFE9E1D2), // Lã clara
+    surfaceDocument = Color(0xFFF4EEE1), // Velino
+    surfaceTinted = Color(0xFFE6E8E6),   // Linho lavado em pastel
+    inkPrimary = Color(0xFF231E17),      // Tinta de galha
+    inkSecondary = Color(0xFF5A5044),    // Fuligem
+    inkTertiary = Color(0xFF6F6456),     // Cinza de lareira
+    accentBronze = Color(0xFF7A5A1C),    // Weld profundo
+    accentPaleGold = Color(0xFF6A4E16),  // Weld cerimonial
+    accentSilver = Color(0xFF5D564C),    // Osso queimado
+    accentFjord = Color(0xFF2F4A63),     // Pastel profundo
+    accentPatina = Color(0xFF3F5A2E),    // Líquen profundo
+    accentEmber = Color(0xFF8E2B1E),     // Garança profunda
+    hairline = Color(0xFFDDD3C2),        // Fio de trama
+    hairlineStrong = Color(0xFFBDB09C),  // Costura
+    onAccent = Color(0xFFF7F2E7),
+    dark = false,
+    rot = Color(0xFF4A5A3A)              // Mofo
 )
 
 val LocalNorthborn = staticCompositionLocalOf { NorthbornDarkPalette }
@@ -426,21 +432,21 @@ fun NorthbornButton(
     val plate = forgedPlate(effectiveRole, enabled)
 
     val containerBg = when {
-        !enabled -> if (nb.dark) Color(0xFF191D23) else Color(0xFFE7E1D6)
-        effectiveRole == NorthbornButtonRole.Primary -> if (nb.dark) Color(0xFF453423) else Color(0xFF564028)
-        effectiveRole == NorthbornButtonRole.Ceremonial -> if (nb.dark) Color(0xFF1B1F27) else Color(0xFF21252D)
-        effectiveRole == NorthbornButtonRole.Confirm -> if (nb.dark) Color(0xFF203A2E) else Color(0xFF234D38)
-        effectiveRole == NorthbornButtonRole.Destructive -> if (nb.dark) Color(0xFF49231F) else Color(0xFF8C3930)
-        effectiveRole == NorthbornButtonRole.Secondary -> if (nb.dark) Color(0xFF222730) else Color(0xFFECE5D8)
-        effectiveRole == NorthbornButtonRole.Contextual -> if (nb.dark) Color(0xFF1B2028) else Color(0xFFF1EAE0)
+        !enabled -> if (nb.dark) Color(0xFF1A1714) else Color(0xFFE6DFD2)
+        effectiveRole == NorthbornButtonRole.Primary -> nb.accentEmber
+        effectiveRole == NorthbornButtonRole.Ceremonial -> if (nb.dark) Color(0xFF1A1612) else Color(0xFF2A241C)
+        effectiveRole == NorthbornButtonRole.Confirm -> if (nb.dark) Color(0xFF3D4D33) else Color(0xFF3F5A2E)
+        effectiveRole == NorthbornButtonRole.Destructive -> if (nb.dark) Color(0xFF5A1E16) else Color(0xFF6E1F15)
+        effectiveRole == NorthbornButtonRole.Secondary -> if (nb.dark) Color(0xFF241F19) else Color(0xFFEDE6D8)
+        effectiveRole == NorthbornButtonRole.Contextual -> if (nb.dark) Color(0xFF1F1B16) else Color(0xFFF2ECE0)
         else -> Color.Transparent // Tertiary
     }
     val contentFg = when {
         !enabled -> nb.inkTertiary
         effectiveRole == NorthbornButtonRole.Primary -> Color(0xFFFAF5EA)
-        effectiveRole == NorthbornButtonRole.Ceremonial -> Color(0xFFF5E9D1)
-        effectiveRole == NorthbornButtonRole.Confirm -> Color(0xFFEFF8F2)
-        effectiveRole == NorthbornButtonRole.Destructive -> Color(0xFFFAECE9)
+        effectiveRole == NorthbornButtonRole.Ceremonial -> Color(0xFFF3E6C8)
+        effectiveRole == NorthbornButtonRole.Confirm -> Color(0xFFEEF4E6)
+        effectiveRole == NorthbornButtonRole.Destructive -> Color(0xFFFBECE8)
         effectiveRole == NorthbornButtonRole.Secondary -> nb.inkPrimary
         effectiveRole == NorthbornButtonRole.Contextual -> if (selected) nb.accentBronze else nb.inkPrimary
         else -> if (selected) nb.accentBronze else nb.inkSecondary
@@ -450,7 +456,7 @@ fun NorthbornButton(
         focused -> nb.accentPaleGold
         selected -> nb.accentBronze
         effectiveRole == NorthbornButtonRole.Ceremonial -> nb.accentBronze.copy(alpha = 0.82f)
-        effectiveRole == NorthbornButtonRole.Primary -> nb.accentBronze.copy(alpha = if (nb.dark) 0.72f else 0.55f)
+        effectiveRole == NorthbornButtonRole.Primary -> nb.accentEmber
         effectiveRole == NorthbornButtonRole.Confirm -> nb.accentPatina.copy(alpha = 0.70f)
         effectiveRole == NorthbornButtonRole.Destructive -> nb.accentEmber.copy(alpha = 0.68f)
         effectiveRole == NorthbornButtonRole.Secondary -> nb.hairlineStrong
@@ -485,6 +491,7 @@ fun NorthbornButton(
             .clip(shape)
             .background(containerBg)
             .forgedFinish(plate, pressure)
+            .then(if (enabled && !isTertiary && !appearance.minimal) Modifier.stitched(contentFg.copy(alpha = .28f)) else Modifier)
             .then(
                 if (plate == null || focused || selected) {
                     Modifier.border(if (focused || selected) 2.dp else 1.dp, borderColor, shape)

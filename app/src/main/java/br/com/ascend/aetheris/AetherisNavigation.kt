@@ -55,9 +55,8 @@ fun AetherisNavigation(route: String, onSelect: (String) -> Unit) {
     val nb = LocalNorthborn.current
     val motion = LocalAppearance.current.reducedMotion
     val carved = !LocalAppearance.current.minimal
-    val activeInk = if (nb.dark) nb.accentPaleGold else nb.accentBronze
-    val barBg = if (nb.dark) Color(0xFF12151A) else Color(0xFFF8F4EC)
-    val claspRes = if (nb.dark) R.drawable.engraved_clasp else R.drawable.engraved_clasp_light
+    val activeInk = nb.accentEmber
+    val barBg = nb.canvas
 
     Column(
         Modifier
@@ -69,13 +68,9 @@ fun AetherisNavigation(route: String, onSelect: (String) -> Unit) {
         Canvas(Modifier.fillMaxWidth().height(if (carved) 5.dp else 1.dp)) {
             val cy = size.height * 0.5f
             val d = 1.dp.toPx()
-            val seamColor = if (nb.dark) nb.accentBronze.copy(alpha = 0.44f) else nb.accentBronze.copy(alpha = 0.34f)
-            drawLine(
-                Brush.horizontalGradient(listOf(nb.hairline.copy(alpha = 0.4f), seamColor, seamColor, nb.hairline.copy(alpha = 0.4f))),
-                Offset(0f, cy),
-                Offset(size.width, cy),
-                d
-            )
+            // Costura tracejada: a barra é a bainha do tecido.
+            drawLine(nb.hairlineStrong, Offset(0f, cy), Offset(size.width, cy), d,
+                pathEffect = if (carved) PathEffect.dashPathEffect(floatArrayOf(5 * d, 3 * d)) else null)
             if (carved) {
                 val cx = size.width * 0.5f
                 val r = 2.4f * d
@@ -108,7 +103,7 @@ fun AetherisNavigation(route: String, onSelect: (String) -> Unit) {
                         label = "nb_nav_tab"
                     )
                     val iconColor = if (active) activeInk else nb.inkSecondary
-                    val labelColor = if (active) (if (nb.dark) nb.inkPrimary else nb.accentBronze) else nb.inkSecondary
+                    val labelColor = if (active) nb.inkPrimary else nb.inkSecondary
 
                     Box(
                         Modifier
@@ -126,29 +121,12 @@ fun AetherisNavigation(route: String, onSelect: (String) -> Unit) {
                                     val d = 1.dp.toPx()
                                     val barW = (size.width * 0.44f * progress).coerceAtLeast(18 * d)
                                     val x0 = (size.width - barW) * 0.5f
-                                    // Soft top-centered ambient glow behind the active medallion
-                                    drawCircle(
-                                        Brush.radialGradient(
-                                            listOf(
-                                                activeInk.copy(alpha = (if (nb.dark) 0.14f else 0.10f) * progress),
-                                                Color.Transparent
-                                            ),
-                                            center = Offset(size.width * 0.5f, size.height * 0.36f),
-                                            radius = size.width * 0.52f
-                                        ),
-                                        radius = size.width * 0.52f,
-                                        center = Offset(size.width * 0.5f, size.height * 0.36f)
-                                    )
+                                    // Fio de garança tecido sob o item ativo.
                                     drawLine(
-                                        Brush.horizontalGradient(
-                                            listOf(Color.Transparent, activeInk.copy(alpha = progress), activeInk.copy(alpha = progress), Color.Transparent),
-                                            startX = x0,
-                                            endX = x0 + barW
-                                        ),
-                                        Offset(x0, size.height - 1.5f * d),
-                                        Offset(x0 + barW, size.height - 1.5f * d),
-                                        2.dp.toPx(),
-                                        cap = StrokeCap.Round
+                                        activeInk.copy(alpha = progress),
+                                        Offset(x0, size.height - 2f * d),
+                                        Offset(x0 + barW, size.height - 2f * d),
+                                        3.dp.toPx()
                                     )
                                 }
                             },
@@ -169,17 +147,11 @@ fun AetherisNavigation(route: String, onSelect: (String) -> Unit) {
                                 },
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (carved && progress > 0f) {
-                                    Image(
-                                        painterResource(claspRes), null,
-                                        Modifier.matchParentSize(), contentScale = ContentScale.Fit, alpha = progress
-                                    )
-                                }
-                                val activeGlyphInk = if (nb.dark) Color(0xFFF3D29A) else Color(0xFF745122)
+                                val activeGlyphInk = if (nb.dark) nb.inkPrimary else nb.accentEmber
                                 EngravedIcon(
                                     routeEngravings[i],
                                     if (active && carved) activeGlyphInk else iconColor,
-                                    size = 22.dp, raised = active && carved && nb.dark
+                                    size = 22.dp, raised = false
                                 )
                             }
                             Text(
