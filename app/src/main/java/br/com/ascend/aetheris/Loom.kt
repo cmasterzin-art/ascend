@@ -140,11 +140,12 @@ fun Loom(rows: List<LoomRow>, footer: String, onWeave: (Habit) -> Unit, onOpen: 
             val past = 13
             val cell = ((maxWidth - 48.dp) * 0.5f / past).coerceIn(8.dp, 14.dp)
             Column {
-                rows.forEach { row ->
+                rows.forEachIndexed { index, row ->
                     val h = row.habit
+                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(nb.hairlineStrong))
                     val color = habitColor(h.color)
                     val today = row.cells.last()
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             if (LocalNarrativeNames.current && h.narrativeName.isNotBlank()) h.narrativeName else h.name,
                             Modifier.weight(1f).padding(end = 8.dp), color = nb.inkPrimary, fontWeight = FontWeight.Medium,
