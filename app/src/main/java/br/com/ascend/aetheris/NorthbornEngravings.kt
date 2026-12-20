@@ -192,56 +192,21 @@ internal enum class EngravedRail(val art: Int) {
     Voyage(R.drawable.engraved_wool), Council(R.drawable.engraved_oak), Folio(R.drawable.engraved_spine)
 }
 
-/** End fittings stay proportional while the center stretches to the available width. */
+/** 1.8: o antigo trilho de bronze vira costura de lã; o minimalista mantém a régua simples. */
 @Composable
 internal fun EngravedDivider(rail: EngravedRail, modifier: Modifier = Modifier) {
-    val nb = LocalNorthborn.current
     if (LocalAppearance.current.minimal) {
         RebirthRule(modifier)
         return
     }
-    val bitmap = ImageBitmap.imageResource(rail.art)
-    val railHeight = if (rail == EngravedRail.Voyage) 9.dp else 13.dp
-    val railAlpha = if (nb.dark) 0.94f else 0.88f
-    Canvas(modifier.fillMaxWidth().height(railHeight)) {
-        val width = size.width.toInt()
-        val height = size.height.toInt()
-        val srcEdge = bitmap.width / 6
-        val dstEdge = (height * 2).coerceAtMost(width / 3)
-        if (dstEdge <= 0 || height <= 0) return@Canvas
-        fun slice(from: Int, srcWidth: Int, to: Int, dstWidth: Int) {
-            drawImage(
-                bitmap, srcOffset = IntOffset(from, 0), srcSize = IntSize(srcWidth, bitmap.height),
-                dstOffset = IntOffset(to, 0), dstSize = IntSize(dstWidth, height),
-                alpha = railAlpha
-            )
-        }
-        slice(0, srcEdge, 0, dstEdge)
-        slice(srcEdge, bitmap.width - srcEdge * 2, dstEdge, width - dstEdge * 2)
-        slice(bitmap.width - srcEdge, srcEdge, width - dstEdge, dstEdge)
-        // Subtle canvas-matched fade on the far 3% ends so rails feel seamlessly inlaid
-        drawRect(
-            androidx.compose.ui.graphics.Brush.horizontalGradient(
-                0f to nb.canvas.copy(alpha = 0.55f),
-                0.04f to Color.Transparent,
-                0.96f to Color.Transparent,
-                1f to nb.canvas.copy(alpha = 0.55f)
-            )
-        )
-    }
+    StitchRule(modifier)
 }
 
 @Composable
 internal fun EngravedBackdrop(content: @Composable BoxScope.() -> Unit) {
     val nb = LocalNorthborn.current
-    Box(Modifier.fillMaxSize().background(nb.canvas)) {
-        if (!LocalAppearance.current.minimal) {
-            Image(
-                painterResource(R.drawable.engraved_iron), null, Modifier.matchParentSize(),
-                alignment = Alignment.TopCenter, contentScale = ContentScale.Crop,
-                alpha = if (nb.dark) .42f else .10f
-            )
-        }
+    // 1.8 Tecido das Nornas: chão de lã crua (trama), sem o raster de ferro.
+    Box(Modifier.fillMaxSize().background(nb.canvas).wovenGround(nb, LocalAppearance.current.minimal)) {
         content()
     }
 }

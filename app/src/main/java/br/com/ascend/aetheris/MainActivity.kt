@@ -170,10 +170,9 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
             confirmButton = { NorthbornButton("Ver perdas", { onClose(); onLosses() }, role = NorthbornButtonRole.Primary) },
             dismissButton = { NorthbornButton("Fechar", onClose, role = NorthbornButtonRole.Tertiary) }
         ){
-            Eyebrow("A podridão avança", nb.accentEmber)
-            droppedLevel(event)?.let { Text("Nível $it", color = nb.accentEmber, fontFamily = SagaFont, fontSize = 30.sp) }
+            droppedLevel(event)?.let { Text("Você caiu para o nível $it", color = nb.accentEmber, fontFamily = SagaFont, fontSize = 24.sp) }
             Text(event.message, color = nb.inkSecondary)
-            event.highlights.filterNot { it.startsWith("O fio se rompe") }.forEach { Text("✦ $it", color = nb.inkPrimary) }
+            event.highlights.filterNot { it.startsWith("O fio se rompe") }.forEach { Text(it, color = nb.inkPrimary) }
             NorthbornDivider(NorthbornDividerStyle.Hairline)
             Text("Corrija dias perdidos no Livro de Perdas ou teça hoje para estancar.", color = nb.inkPrimary)
         }
@@ -218,7 +217,7 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
 
         // Seção editorial aberta: Ritmo de jornada
         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-            NorthbornEditorialHeader("Ritmo de jornada", kicker = "Constância")
+            NorthbornEditorialHeader("Ritmo de jornada")
             Toggle("Modo livre de cobrança de frequência", relaxed, { vm.setting("relaxed", it) })
             Text(
                 if(relaxed)"A jornada oferece hábitos ativos todos os dias, sem cobrança por atraso. A programação original é preservada no calendário."

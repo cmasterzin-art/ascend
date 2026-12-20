@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T21:55:10+00:00",
+  "title": "Design System: ASCEND",
+  "extensions": {
+    "colorMeta": {
+      "la-carvao": {
+        "role": "neutral",
+        "displayName": "La carvao",
+        "canonical": "#15120F",
+        "tonalRamp": [
+          "#2A2623",
+          "#4F4338",
+          "#716150",
+          "#937E69",
+          "#AC9B8A",
+          "#C4B8AC",
+          "#DCD5CE",
+          "#F3F2F1"
+        ]
+      },
+      "feltro-escuro": {
+        "role": "neutral",
+        "displayName": "Feltro escuro",
+        "canonical": "#1C1814",
+        "tonalRamp": [
+          "#2A2623",
+          "#4F4338",
+          "#716150",
+          "#937E69",
+          "#AC9B8A",
+          "#C4B8AC",
+          "#DCD5CE",
+          "#F3F2F1"
+        ]
+      },
+      "la-batida": {
+        "role": "neutral",
+        "displayName": "La batida",
+        "canonical": "#252019",
+        "tonalRamp": [
+          "#2A2722",
+          "#504636",
+          "#73644E",
+          "#968265",
+          "#AE9E87",
+          "#C6BAAA",
+          "#DDD6CD",
+          "#F4F2F1"
+        ]
+      },
+      "couro-curtido": {
+        "role": "neutral",
+        "displayName": "Couro curtido",
+        "canonical": "#201B15",
+        "tonalRamp": [
+          "#2B2722",
+          "#514535",
+          "#75624C",
+          "#988064",
+          "#B09D86",
+          "#C7B9A9",
+          "#DED6CC",
+          "#F4F2F1"
+        ]
+      },
+      "osso": {
+        "role": "neutral",
+        "displayName": "Osso",
+        "canonical": "#E6DDCB",
+        "tonalRamp": [
+          "#2E291F",
+          "#5B4B2C",
+          "#826C3F",
+          "#AA8C52",
+          "#BEA778",
+          "#D1C09F",
+          "#E4DAC6",
+          "#F5F3F0"
+        ]
+      },
+      "linho-cinza": {
+        "role": "neutral",
+        "displayName": "Linho cinza",
+        "canonical": "#A89E8C",
+        "tonalRamp": [
+          "#292723",
+          "#4D463A",
+          "#6E6453",
+          "#8F836C",
+          "#A99F8D",
+          "#C2BBAE",
+          "#DBD7CF",
+          "#F3F3F1"
+        ]
+      },
+      "cinza-de-cinzas": {
+        "role": "neutral",
+        "displayName": "Cinza de cinzas",
+        "canonical": "#857A6A",
+        "tonalRamp": [
+          "#292724",
+          "#4B453C",
+          "#6B6356",
+          "#8C806F",
+          "#A69D90",
+          "#C0B9B0",
+          "#DAD6D0",
+          "#F3F2F1"
+        ]
+      },
+      "fio-de-trama": {
+        "role": "neutral",
+        "displayName": "Fio de trama",
+        "canonical": "#2B251E",
+        "tonalRamp": [
+          "#2A2723",
+          "#4F4437",
+          "#72624F",
+          "#947F67",
+          "#AD9C89",
+          "#C5B9AB",
+          "#DDD6CE",
+          "#F3F2F1"
+        ]
+      },
+      "costura": {
+        "role": "neutral",
+        "displayName": "Costura",
+        "canonical": "#3E352B",
+        "tonalRamp": [
+          "#2A2622",
+          "#504437",
+          "#72614F",
+          "#947F67",
+          "#AD9C89",
+          "#C5B9AB",
+          "#DDD6CE",
+          "#F4F2F1"
+        ]
+      },
+      "garanca": {
+        "role": "primary",
+        "displayName": "Garança",
+        "canonical": "#B5432F",
+        "tonalRamp": [
+          "#331E1A",
+          "#6B281C",
+          "#993928",
+          "#C84A34",
+          "#D67260",
+          "#E29B8E",
+          "#EEC4BC",
+          "#F6EFEE"
+        ]
+      },
+      "woad": {
+        "role": "secondary",
+        "displayName": "Woad",
+        "canonical": "#6F8FAE",
+        "tonalRamp": [
+          "#20262C",
+          "#314456",
+          "#46617C",
+          "#5A7EA1",
+          "#7F9BB7",
+          "#A4B8CC",
+          "#C9D5E1",
+          "#F0F2F4"
+        ]
+      },
+      "weld": {
+        "role": "secondary",
+        "displayName": "Weld",
+        "canonical": "#C49A45",
+        "tonalRamp": [
+          "#312A1B",
+          "#664F20",
+          "#93712E",
+          "#BF943D",
+          "#CFAC67",
+          "#DDC493",
+          "#EBDCBF",
+          "#F6F3EF"
+        ]
+      },
+      "weld-claro": {
+        "role": "secondary",
+        "displayName": "Weld claro",
+        "canonical": "#E0C27E",
+        "tonalRamp": [
+          "#332B19",
+          "#6D531A",
+          "#9C7725",
+          "#CB9C31",
+          "#D8B35D",
+          "#E3C98C",
+          "#EFDFBB",
+          "#F7F4EE"
+        ]
+      },
+      "liquen": {
+        "role": "tertiary",
+        "displayName": "Líquen",
+        "canonical": "#7E9A6A",
+        "tonalRamp": [
+          "#262A22",
+          "#415036",
+          "#5D734E",
+          "#7A9666",
+          "#98AE88",
+          "#B6C6AA",
+          "#D4DDCD",
+          "#F2F4F1"
+        ]
+      },
+      "mofo": {
+        "role": "tertiary",
+        "displayName": "Mofo",
+        "canonical": "#1E2A1C",
+        "tonalRamp": [
+          "#232A22",
+          "#3A5136",
+          "#53744D",
+          "#6C9765",
+          "#8DAF87",
+          "#AEC6AA",
+          "#CFDDCD",
+          "#F1F4F1"
+        ]
+      },
+      "on-accent": {
+        "role": "neutral",
+        "displayName": "On accent",
+        "canonical": "#14110D",
+        "tonalRamp": [
+          "#2B2722",
+          "#524535",
+          "#75634C",
+          "#988163",
+          "#B09E86",
+          "#C7BAA9",
+          "#DED6CC",
+          "#F4F2F1"
+        ]
+      },
+      "linho-cru": {
+        "role": "neutral",
+        "displayName": "Linho cru",
+        "canonical": "#EFE8DA",
+        "tonalRamp": [
+          "#2F291E",
+          "#5E4C29",
+          "#876D3A",
+          "#AF8E4C",
+          "#C3A873",
+          "#D4C19C",
+          "#E6DBC5",
+          "#F5F3EF"
+        ]
+      },
+      "linho-alvejado": {
+        "role": "neutral",
+        "displayName": "Linho alvejado",
+        "canonical": "#F7F2E7",
+        "tonalRamp": [
+          "#312A1C",
+          "#655022",
+          "#917330",
+          "#BD953F",
+          "#CDAE69",
+          "#DBC594",
+          "#EADDC0",
+          "#F6F4EF"
+        ]
+      },
+      "tinta-de-galha": {
+        "role": "neutral",
+        "displayName": "Tinta de galha",
+        "canonical": "#231E17",
+        "tonalRamp": [
+          "#2B2722",
+          "#514635",
+          "#75644D",
+          "#988264",
+          "#B09E86",
+          "#C7BAA9",
+          "#DED7CC",
+          "#F4F2F1"
+        ]
+      },
+      "fuligem": {
+        "role": "neutral",
+        "displayName": "Fuligem",
+        "canonical": "#5A5044",
+        "tonalRamp": [
+          "#292723",
+          "#4D443A",
+          "#6E6253",
+          "#8F7F6C",
+          "#A99C8D",
+          "#C2B9AE",
+          "#DBD6CF",
+          "#F3F2F1"
+        ]
+      },
+      "fio-de-trama-claro": {
+        "role": "neutral",
+        "displayName": "Fio de trama claro",
+        "canonical": "#DDD3C2",
+        "tonalRamp": [
+          "#2C2820",
+          "#574830",
+          "#7C6845",
+          "#A1875A",
+          "#B7A27E",
+          "#CCBDA4",
+          "#E1D8C9",
+          "#F4F3F0"
+        ]
+      },
+      "costura-clara": {
+        "role": "neutral",
+        "displayName": "Costura clara",
+        "canonical": "#BDB09C",
+        "tonalRamp": [
+          "#2A2722",
+          "#514636",
+          "#74654D",
+          "#978365",
+          "#AF9F87",
+          "#C6BBAA",
+          "#DDD7CD",
+          "#F4F3F1"
+        ]
+      },
+      "garanca-profunda": {
+        "role": "primary",
+        "displayName": "Garança profunda",
+        "canonical": "#8E2B1E",
+        "tonalRamp": [
+          "#341C19",
+          "#6F2218",
+          "#9F3022",
+          "#D03F2C",
+          "#DC695A",
+          "#E6948A",
+          "#F0C0BA",
+          "#F7EFEE"
+        ]
+      },
+      "woad-profundo": {
+        "role": "secondary",
+        "displayName": "Woad profundo",
+        "canonical": "#2F4A63",
+        "tonalRamp": [
+          "#1F272E",
+          "#2B445B",
+          "#3E6283",
+          "#517FAA",
+          "#779CBF",
+          "#9FB9D1",
+          "#C6D6E4",
+          "#F0F2F5"
+        ]
+      },
+      "weld-profundo": {
+        "role": "secondary",
+        "displayName": "Weld profundo",
+        "canonical": "#7A5A1C",
+        "tonalRamp": [
+          "#332A19",
+          "#6E5119",
+          "#9D7424",
+          "#CC972F",
+          "#DAAF5C",
+          "#E4C68B",
+          "#EFDDBB",
+          "#F7F4EE"
+        ]
+      },
+      "liquen-profundo": {
+        "role": "tertiary",
+        "displayName": "Líquen profundo",
+        "canonical": "#3F5A2E",
+        "tonalRamp": [
+          "#252D1F",
+          "#3E592E",
+          "#598041",
+          "#74A655",
+          "#93BB7A",
+          "#B3CFA1",
+          "#D2E3C8",
+          "#F2F5F0"
+        ]
+      },
+      "mofo-claro": {
+        "role": "tertiary",
+        "displayName": "Mofo (claro)",
+        "canonical": "#4A5A3A",
+        "tonalRamp": [
+          "#262B22",
+          "#435235",
+          "#61754C",
+          "#7E9963",
+          "#9BB085",
+          "#B8C7A9",
+          "#D5DECC",
+          "#F2F4F1"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Cenas cerimoniais em Cinzel."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Nome do herói e títulos de página."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de seção e diálogo em Cinzel."
+      },
+      "title-sans": {
+        "displayName": "Title sans",
+        "purpose": "Títulos operacionais."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Nomes de hábitos e texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Data, moedas, XP, rodapés."
+      }
+    },
+    "shadows": [
+      {
+        "name": "press-darken",
+        "value": "inset 0 0 0 999px rgba(0,0,0,0.15)",
+        "purpose": "Única escuridão: pressão de controle (craftPress). Sem sombras projetadas."
+      }
+    ],
+    "motion": [
+      {
+        "name": "quick",
+        "value": "tween 140ms",
+        "purpose": "Transições de navegação; 0ms com movimento reduzido."
+      },
+      {
+        "name": "scene",
+        "value": "tween 220ms",
+        "purpose": "Crossfades e medidores; 0ms com movimento reduzido."
+      },
+      {
+        "name": "rot-static",
+        "value": "none",
+        "purpose": "Podridão e trama são estáticas (semente fixa por nível)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow",
+        "value": "310dp",
+        "purpose": "Retrato reduz para 75dp."
+      },
+      {
+        "name": "min-validated",
+        "value": "320dp",
+        "purpose": "Largura mínima validada, fonte 130%."
+      },
+      {
+        "name": "reference",
+        "value": "360dp",
+        "purpose": "Capturas de referência 360×740dp."
+      }
+    ],
+    "textures": [
+      {
+        "name": "wovenGround",
+        "value": "linhas 0.6dp a cada 3dp, alfa 0.07 escuro / 0.06 claro",
+        "purpose": "Trama de fundo das páginas; desligada no minimalista."
+      },
+      {
+        "name": "stitched",
+        "value": "retângulo tracejado 1dp, 4dp/3dp, recuo 3dp, raio 2dp",
+        "purpose": "Costura dos controles e do Tear."
+      },
+      {
+        "name": "rotVeil",
+        "value": "6×nível aglomerados, pontos 0.8–3.5dp, alfa 0.25–0.60, alcance 18/28/40%",
+        "purpose": "Podridão níveis 2–4, atrás do conteúdo."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Primary",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação primária assumida; garança com costura interna.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Aceito a Lei</button>",
+      "css": ".ds-btn{position:relative;min-height:48px;padding:11px 20px;border:1px solid transparent;font:600 14px/20px Roboto,sans-serif;letter-spacing:.15px;cursor:pointer;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ds-btn::after{content:'';position:absolute;inset:3px;border:1px dashed currentColor;border-radius:2px;opacity:.28;pointer-events:none}.ds-btn-primary{background:#B5432F;color:#FAF5EA}.ds-btn-primary:hover{background:#A33C2A}.ds-btn-primary:active{box-shadow:inset 0 0 0 999px rgba(0,0,0,.15)}.ds-btn-primary:focus-visible{outline:2px solid #E0C27E;outline-offset:-2px}"
+    },
+    {
+      "name": "Botão Secondary",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ação secundária em lã escura.",
+      "html": "<button class=\"ds-btn2\">Abrir</button>",
+      "css": ".ds-btn2{position:relative;min-height:48px;padding:11px 20px;background:#241F19;color:#E6DDCB;border:1px solid #3E352B;font:500 14px/20px Roboto,sans-serif;cursor:pointer;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ds-btn2::after{content:'';position:absolute;inset:3px;border:1px dashed #E6DDCB;opacity:.28;border-radius:2px}.ds-btn2:hover{background:#2B251E}.ds-btn2:active{box-shadow:inset 0 0 0 999px rgba(0,0,0,.15)}.ds-btn2:focus-visible{outline:2px solid #E0C27E;outline-offset:-2px}"
+    },
+    {
+      "name": "Botão Tertiary",
+      "kind": "button",
+      "refersTo": "button-tertiary",
+      "description": "Ação leve, transparente, sem costura (Corrigir, Manter).",
+      "html": "<button class=\"ds-btn3\">Corrigir</button>",
+      "css": ".ds-btn3{min-height:48px;padding:11px 12px;background:transparent;color:#A89E8C;border:1px solid rgba(62,53,43,.65);font:500 14px/20px Roboto,sans-serif;cursor:pointer;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ds-btn3:hover{color:#E6DDCB}.ds-btn3:active{background:rgba(0,0,0,.15)}.ds-btn3:focus-visible{outline:2px solid #E0C27E;outline-offset:-2px}"
+    },
+    {
+      "name": "Botão Confirm",
+      "kind": "button",
+      "refersTo": "button-confirm",
+      "description": "Estado concluído, líquen.",
+      "html": "<button class=\"ds-btn4\">✓ Recompensa resgatada</button>",
+      "css": ".ds-btn4{position:relative;min-height:48px;padding:11px 20px;background:#3D4D33;color:#EEF4E6;border:1px solid rgba(126,154,106,.7);font:500 14px/20px Roboto,sans-serif;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ds-btn4::after{content:'';position:absolute;inset:3px;border:1px dashed #EEF4E6;opacity:.28;border-radius:2px}.ds-btn4:hover{filter:brightness(1.08)}.ds-btn4:active{filter:brightness(.85)}.ds-btn4:focus-visible{outline:2px solid #E0C27E}"
+    },
+    {
+      "name": "O Tear",
+      "kind": "custom",
+      "refersTo": "loom",
+      "description": "14 dias por hábito; hoje é um alvo de 48dp.",
+      "html": "<div class=\"ds-loom\"><div class=\"ds-loom-name\">Ler as crônicas</div><div class=\"ds-loom-row\"><span class=\"ds-c ds-cut\">✕</span><span class=\"ds-c ds-cut\">✕</span><span class=\"ds-c ds-rest\"></span><span class=\"ds-c ds-woven\"></span><span class=\"ds-c ds-partial\"></span><span class=\"ds-c ds-woven\"></span><button class=\"ds-today\" aria-label=\"Hoje · Ler as crônicas\"><span></span></button></div><div class=\"ds-loom-foot\">1 de 2 · a névoa chega à meia-noite</div></div>",
+      "css": ".ds-loom{position:relative;background:#1C1814;padding:10px 12px;color:#E6DDCB;font-family:Roboto,sans-serif;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px)}.ds-loom::after{content:'';position:absolute;inset:3px;border:1px dashed #3E352B;border-radius:2px;pointer-events:none}.ds-loom-name{font:500 14px/21px Roboto,sans-serif}.ds-loom-row{display:flex;align-items:center;gap:0}.ds-c{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:11px}.ds-cut{color:#B5432F}.ds-woven::before{content:'';width:13px;height:13px;border-radius:2px;background:#84A4C4}.ds-partial::before{content:'';width:13px;height:13px;border-radius:2px;border:2px solid rgba(132,164,196,.55);background:linear-gradient(transparent 50%,#84A4C4 50%)}.ds-rest::before{content:'';width:4px;height:4px;border-radius:50%;background:#857A6A}.ds-today{margin-left:auto;width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:0;cursor:pointer}.ds-today span{width:28px;height:28px;border:1px dashed #A89E8C}.ds-today:hover span{border-color:#E6DDCB}.ds-today:active span{background:#84A4C4;border:0}.ds-today:focus-visible{outline:2px solid #E0C27E}.ds-loom-foot{margin-top:6px;color:#A89E8C;font:500 12.5px/16px Roboto,sans-serif}"
+    },
+    {
+      "name": "JourneyBar",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Nível, XP em weld e sangria de 7 dias em garança.",
+      "html": "<div class=\"ds-jbar\"><div class=\"ds-jtop\"><span>20/12/2026</span><span class=\"ds-sp\"></span><span>◈ 0</span><span class=\"ds-lvl\">Nível 1</span></div><div class=\"ds-track\"><i class=\"ds-gain\" style=\"width:40%\"></i><i class=\"ds-loss\" style=\"width:20%\"></i></div><button class=\"ds-bleed\">−378 XP · 7 dias</button></div>",
+      "css": ".ds-jbar{font:500 12px/16px Roboto,sans-serif;color:#A89E8C;display:flex;flex-direction:column;gap:6px}.ds-jtop{display:flex;gap:12px;align-items:center}.ds-sp{flex:1}.ds-lvl{font:500 16px Cinzel,serif;color:#E6DDCB}.ds-track{height:6px;background:#2B251E;display:flex}.ds-gain{background:#C49A45}.ds-loss{background:repeating-linear-gradient(90deg,#B5432F 0 3px,transparent 3px 5px)}.ds-bleed{align-self:flex-end;min-height:48px;background:none;border:0;color:#B5432F;font:inherit;cursor:pointer}.ds-bleed:hover{text-decoration:underline}.ds-bleed:active{opacity:.8}.ds-bleed:focus-visible{outline:2px solid #E0C27E}"
+    },
+    {
+      "name": "Diálogo da Lei",
+      "kind": "card",
+      "refersTo": "dialog",
+      "description": "AlertDialog em lã batida com título Cinzel e StitchRule.",
+      "html": "<div class=\"ds-dlg\"><h3>Desligar a Lei do Norte?</h3><hr class=\"ds-stitch\"><p>Desligar zera todas as perdas registradas.</p></div>",
+      "css": ".ds-dlg{background:#252019;color:#E6DDCB;padding:24px;border:1px solid rgba(62,53,43,.55);clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);font:400 14px/21px Roboto,sans-serif}.ds-dlg h3{font:500 19px/25px Cinzel,serif;margin:0}.ds-stitch{border:0;border-top:1px dashed #3E352B;margin:6px 0}"
+    },
+    {
+      "name": "Faixa da Lei",
+      "kind": "card",
+      "refersTo": null,
+      "description": "Apresentação única da Lei na Jornada.",
+      "html": "<div class=\"ds-law\"><div><b>A Lei do Norte</b><br>Dias perdidos agora custam XP e moedas.</div><button>Ler a Lei</button></div>",
+      "css": ".ds-law{position:relative;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 12px;background:#1C1814;color:#E6DDCB;font:400 12.5px/18px Roboto,sans-serif;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}.ds-law::after{content:'';position:absolute;inset:3px;border:1px dashed rgba(181,67,47,.55);border-radius:2px;pointer-events:none}.ds-law div{flex:1}.ds-law b{font:600 14px/20px Roboto,sans-serif}.ds-law button{min-height:48px;padding:0 12px;background:none;color:#A89E8C;border:1px solid rgba(62,53,43,.65);cursor:pointer;position:relative;z-index:1}.ds-law button:hover{color:#E6DDCB}.ds-law button:active{background:rgba(0,0,0,.15)}.ds-law button:focus-visible{outline:2px solid #E0C27E}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tecido das Nornas",
+    "overview": "**Creative North Star: \"Tecido das Nornas\"**\n\nO app é um pano tecido pelas Nornas: cada hábito é um fio, cada dia um ponto da trama, e a negligência corta o fio em garança e deixa mofo subir pelas bordas. A matéria é lã crua e tinta de planta da era viking, não metal: fundo de lã carvão (ou linho cru no claro) com trama fina, controles foscos com costura tracejada, cores que vêm da garança, do woad, do weld e do líquen.\n\nA austeridade vem de Hellblade/Senua: muito espaço negativo, uma hierarquia por tela, luz fria. A cobrança da Lei do Norte é visível, mas nunca encobre a função: perda é texto em garança e cortes na trama; podridão é desenho atrás do conteúdo, estático, e some no nível 0. Pinturas e retratos herdados (cena do fiorde, retrato do herói) continuam como a única imagem figurativa.",
+    "keyCharacteristics": [
+      "Lã e costura no lugar de placas metálicas; trama de 3dp no fundo das páginas.",
+      "Garança é ao mesmo tempo perda e ação primária; woad informa; weld premia; líquen marca dia tecido.",
+      "O Tear (14 dias por hábito) é o objeto central do primeiro viewport da Jornada.",
+      "Cinzel só em títulos, nível e números cerimoniais; sans-serif em todo o resto.",
+      "Cantos chanfrados (CutCornerShape), nunca arredondados."
+    ],
+    "rules": [
+      {
+        "name": "The Garança Rule",
+        "body": "Garança significa custo: só aparece em perda, corte de fio e na ação primária que a pessoa assume; nunca como decoração.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rot Behind Rule",
+        "body": "Mofo é desenhado atrás do conteúdo, só no corpo da Jornada, a partir do nível 2, estático e com alfa pela metade no modo minimalista; nunca cobre o Tear, texto ou navegação.",
+        "section": "colors"
+      },
+      {
+        "name": "The Cinzel for Weight Rule",
+        "body": "Cinzel marca o que pesa (nível, totais, títulos); números de rotina e todo texto corrido ficam em sans-serif.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Wool Rule",
+        "body": "Nenhum `elevation` ou sombra projetada: o que se destaca é costurado ou tingido, não levantado.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar garança (#B5432F / #8E2B1E) para toda perda e para a ação primária, e nada mais.",
+      "**Do** costurar controles com `Modifier.stitched` (traço 4dp, vão 3dp, recuo 3dp) e separar blocos com `StitchRule`.",
+      "**Do** manter alvos de 48dp e testar o Tear em 320dp com fonte a 130%.",
+      "**Do** desligar trama e costura no modo minimalista e zerar animações com movimento reduzido.",
+      "**Do** desenhar podridão atrás do conteúdo, nunca no nível 0 nem 1."
+    ],
+    "donts": [
+      "**Don't** reintroduzir placas metálicas, bronze forjado ou trilhos de bronze nos controles compartilhados (`plateResource` devolve null).",
+      "**Don't** usar sombras ou elevação; a hierarquia é tonal.",
+      "**Don't** usar cantos arredondados em superfícies; o chanfro é a forma.",
+      "**Don't** usar mofo (#1E2A1C / #4A5A3A) fora da podridão, nem garança como ornamento.",
+      "**Don't** cobrir o Tear, textos ou a barra de navegação com mofo, névoa ou imagem.",
+      "**Don't** substituir UI funcional por imagens estáticas nem remover pinturas e retratos existentes."
+    ]
+  }
+}

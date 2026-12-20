@@ -1,5 +1,6 @@
 package br.com.ascend.aetheris
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -79,7 +80,7 @@ fun LawSettingsSection(s: GameState, vm: GameViewModel) {
     val law = lawState(s.ledger)
     var confirm by remember { mutableStateOf(false) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        NorthbornEditorialHeader("Lei do Norte", kicker = "Cobrança e perda", accent = nb.accentEmber)
+        NorthbornEditorialHeader("Lei do Norte", accent = nb.accentEmber)
         Toggle("Lei do Norte", law?.active == true) { on -> if (on) vm.run { vm.repo.setLaw(true) } else confirm = true }
         Text(
             if (law?.active == true) "Dias programados e não cumpridos sangram XP e moedas: metade na primeira falha, três quartos na segunda, tudo da terceira em diante. O nível pode cair."
@@ -89,7 +90,7 @@ fun LawSettingsSection(s: GameState, vm: GameViewModel) {
         val saved = remember { demandTimes(context) }
         val labels = listOf("Primeira cobrança", "Cobrança da tarde", "Última cobrança")
         val fields = remember { saved.map { mutableStateOf("%02d:%02d".format(it.hour, it.minute)) } }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             labels.forEachIndexed { i, label ->
                 FormField(fields[i].value, { v ->
                     fields[i].value = v
@@ -97,7 +98,7 @@ fun LawSettingsSection(s: GameState, vm: GameViewModel) {
                     if (parsed != null && parsed.zipWithNext().all { (a, b) -> a < b }) {
                         saveDemandTimes(context, parsed); runCatching { Demands.schedule(context, s, parsed) }
                     }
-                }, label, modifier = Modifier.weight(1f))
+                }, label, modifier = Modifier.fillMaxWidth())
             }
         }
         Text("Horários em HH:MM, em ordem. A última cobrança mostra quanto você perde se o dia não fechar.", color = nb.inkTertiary, fontSize = 12.sp, lineHeight = 18.sp)
@@ -119,12 +120,13 @@ fun LawIntro(onAccept: () -> Unit, onSettings: () -> Unit = {}) {
     var open by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().testTag("law-intro").heightIn(min = 56.dp)
+            .background(nb.surfaceBase, NorthbornShape.sm)
             .then(if (LocalAppearance.current.minimal) Modifier else Modifier.stitched(nb.accentEmber.copy(alpha = .55f)))
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         Column(Modifier.weight(1f)) {
-            Eyebrow("A Lei do Norte", nb.accentEmber)
+            Text("A Lei do Norte", color = nb.inkPrimary, style = MaterialTheme.typography.titleSmall)
             Text("Dias perdidos agora custam XP e moedas.", color = nb.inkPrimary, style = MaterialTheme.typography.bodySmall)
         }
         NorthbornButton("Ler a Lei", { open = true }, role = NorthbornButtonRole.Tertiary)

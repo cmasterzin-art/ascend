@@ -336,7 +336,8 @@ class WorldExpansionUiTest {
         wait { app.repository.state.value!!.focus == null }
 
         // Agenda (via Jornada -> Planejador)
-        compose.onNodeWithText("Planejador").performScrollTo().performClick()
+        compose.onNodeWithTag("journey_list").performScrollToNode(hasText("Planejador"))
+        compose.onNodeWithText("Planejador").performClick()
         compose.waitForIdle()
         shot("agenda-172")
 

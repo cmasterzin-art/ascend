@@ -83,13 +83,13 @@ private data class LoomInk(val thread: Color, val cut: Color, val rest: Color, v
 @Composable
 private fun loomInk(): LoomInk {
     val nb = LocalNorthborn.current
-    return LoomInk(nb.inkPrimary, nb.accentEmber, nb.inkTertiary, nb.hairline, nb.rot, if (nb.dark) .6f else .3f)
+    return LoomInk(nb.inkPrimary, nb.accentEmber, nb.inkTertiary, nb.hairline, nb.rot, if (nb.dark) .6f else .18f)
 }
 
 /** Desenha um ponto da trama numa caixa [size] com origem em [at]. */
 private fun DrawScope.weaveCell(cell: LoomCell, at: Offset, size: Float, color: Color, ink: LoomInk) {
     val c = Offset(at.x + size / 2, at.y + size / 2)
-    if (cell.stain > 0f) drawCircle(ink.rot.copy(alpha = (cell.stain * ink.stainAlpha).coerceIn(0f, 1f)), radius = size * 0.72f, center = c)
+    if (cell.stain > 0f) drawCircle(ink.rot.copy(alpha = (cell.stain * ink.stainAlpha).coerceIn(0f, 1f)), radius = size * 0.5f, center = c)
     val pad = size * 0.14f
     val w = size - 2 * pad
     val stroke = (size * 0.12f).coerceAtLeast(1f)
@@ -137,20 +137,19 @@ fun Loom(rows: List<LoomRow>, footer: String, onWeave: (Habit) -> Unit, onOpen: 
     ) {
         Eyebrow("O Tear · 14 dias", nb.inkSecondary)
         BoxWithConstraints(Modifier.fillMaxWidth()) {
-            val past = 13
-            val cell = ((maxWidth - 48.dp) * 0.5f / past).coerceIn(8.dp, 14.dp)
+            val cell = ((maxWidth - 52.dp) / 13).coerceIn(12.dp, 20.dp)
             Column {
                 rows.forEachIndexed { index, row ->
                     val h = row.habit
-                    if (index > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(nb.hairlineStrong))
+                    if (index > 0) Box(Modifier.padding(vertical = 8.dp).fillMaxWidth().height(1.dp).background(nb.hairlineStrong))
                     val color = habitColor(h.color)
                     val today = row.cells.last()
-                    Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text(
-                            if (LocalNarrativeNames.current && h.narrativeName.isNotBlank()) h.narrativeName else h.name,
-                            Modifier.weight(1f).padding(end = 8.dp), color = nb.inkPrimary, fontWeight = FontWeight.Medium,
-                            style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis
-                        )
+                    Text(
+                        if (LocalNarrativeNames.current && h.narrativeName.isNotBlank()) h.narrativeName else h.name,
+                        Modifier.fillMaxWidth(), color = nb.inkPrimary, fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis
+                    )
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                         LoomCells(row.cells.dropLast(1), color, cell,
                             Modifier.semantics { contentDescription = "${h.name}: ${row.cells.dropLast(1).count { it.weave == Weave.CUT }} fios cortados em 13 dias" })
                         Box(
@@ -163,7 +162,7 @@ fun Loom(rows: List<LoomRow>, footer: String, onWeave: (Habit) -> Unit, onOpen: 
                         ) {
                             val woven = today.weave == Weave.WOVEN
                             Box(
-                                Modifier.size(26.dp).clip(NorthbornShape.sm)
+                                Modifier.size(28.dp).clip(NorthbornShape.sm)
                                     .background(if (woven) color else Color.Transparent)
                                     .then(if (woven) Modifier else Modifier.stitched(if (today.weave == Weave.PARTIAL) color else nb.inkSecondary, inset = 1.dp))
                             ) {
@@ -209,21 +208,23 @@ fun JourneyBar(s: GameState, day: String, onLosses: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             val fill = (current.toFloat() / goal).coerceIn(0f, 1f)
-            val bleed = (-bleedXp).toFloat() / goal
+            val bleed = minOf((-bleedXp).toFloat() / goal, .3f, 1f - fill)
             val track = nb.hairline; val gain = nb.accentBronze; val loss = nb.accentEmber
             Canvas(Modifier.weight(1f).height(6.dp).semantics { contentDescription = "XP $current de $goal" }) {
                 drawRect(track)
                 drawRect(gain, size = Size(size.width * fill, size.height))
                 if (bleed > 0f) {
-                    val w = size.width * bleed.coerceAtMost(1f - fill)
-                    drawRect(loss, Offset(size.width * fill, 0f), Size(w, size.height))
+                    val y = size.height / 2
+                    drawLine(loss, Offset(size.width * fill, y), Offset(size.width * (fill + bleed), y), size.height,
+                        pathEffect = androidx.compose.ui.graphics.PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 2.dp.toPx())))
                 }
             }
-            if (bleedXp < 0) Text(
-                "−${-bleedXp} XP", color = nb.accentEmber, style = MaterialTheme.typography.labelMedium,
-                modifier = Modifier.heightIn(min = 48.dp).wrapContentHeight().clickable(role = Role.Button, onClickLabel = "Abrir o Livro de Perdas", onClick = onLosses)
-                    .padding(horizontal = 4.dp)
-            ) else Text("$current/$goal XP", color = nb.inkSecondary, style = MaterialTheme.typography.labelMedium)
+            Text("$current/$goal XP", color = nb.inkSecondary, style = MaterialTheme.typography.labelMedium)
         }
+        if (bleedXp < 0) Text(
+            "−${-bleedXp} XP · 7 dias", color = nb.accentEmber, style = MaterialTheme.typography.labelMedium,
+            modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp).wrapContentHeight()
+                .clickable(role = Role.Button, onClickLabel = "Abrir o Livro de Perdas", onClick = onLosses).padding(horizontal = 4.dp)
+        )
     }
 }

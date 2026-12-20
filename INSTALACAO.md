@@ -2,6 +2,10 @@
 
 Android 8.0 (API 26) ou superior. O uso não exige internet, conta ou pagamento.
 
+## Atualizar para 1.8.0 · A Lei do Norte
+
+Instale por cima da 1.7.5.9.3, **sem desinstalar**. O `versionCode` sobe de `37` para `38`, e continuam iguais `br.com.ascend.aetheris`, o certificado oficial (`e1f003ef...`), o **Room v11** e o **backup v13**. Na primeira abertura, a Lei do Norte começa ativa a partir daquele dia, sem cobrar dias anteriores. Toque em "Ler a Lei" na Jornada para aceitar e permitir as notificações, ou desligue a Lei em Configurações. [Baixar APK 1.8.0 (código 38)](downloads/ASCEND-1.8.0.apk?raw=true) · [SHA-256](downloads/ASCEND-1.8.0.apk.sha256)
+
 ## Atualizar para 1.7.5.9.3 · Refinamento Nórdico (NORTHBORN 4.2)
 
 Abra o APK no Android e instale por cima da versão anterior, **sem desinstalar**. O `versionCode` subiu de `36` para `37`, preservando `br.com.ascend.aetheris`, o certificado oficial (`e1f003ef...`), **Room v11** e **backup v13**. [Baixar APK 1.7.5.9.3 (código 37)](downloads/ASCEND-1.7.5.9.3.apk?raw=true) · [SHA-256](downloads/ASCEND-1.7.5.9.3.apk.sha256)

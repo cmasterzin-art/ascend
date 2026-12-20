@@ -86,8 +86,8 @@ class RotUiTest {
             AscendTheme("dark") { LevelUp(GameEvent("A Lei do Norte foi aplicada", highlights = listOf("O fio se rompe · Nível 2")), {}) }
         } }
         compose.onNodeWithText("O fio se rompe").assertExists()
-        compose.onNodeWithText("Nível 2").assertExists()
-        compose.onNodeWithText("A podridão avança", ignoreCase = true).assertExists()
+        compose.onNodeWithText("Você caiu para o nível 2").assertExists()
+        compose.onNodeWithText("Você caiu para o nível", substring = true).assertExists()
         compose.onNodeWithText("Ver perdas").assertExists()
         assertTrue(isLevelDrop(GameEvent("x", highlights = listOf("O fio se rompe · Nível 2"))))
         assertFalse(isLevelDrop(GameEvent("x", level = 3, highlights = listOf("Nível 3 alcançado"))))

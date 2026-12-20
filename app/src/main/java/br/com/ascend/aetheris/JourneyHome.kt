@@ -91,7 +91,7 @@ import java.util.Locale
       Text(rotLine(rot), color = nb.inkPrimary, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
      }
     }
-    item { CompactHero(s, day, onPortrait) }
+    item { CompactHero(s, day, onPortrait, compact = true) }
     if (!lawIntroSeen) item(key="law-intro") { LawIntro({ vm.setting("law_intro_seen", true); onLawAccepted() }, onLawSettings) }
     item {
      Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -167,7 +167,7 @@ import java.util.Locale
    item{
     Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
      EngravedDivider(EngravedRail.Council)
-     NorthbornEditorialHeader("Além da rotina", kicker = "Horizonte")
+     NorthbornEditorialHeader("Além da rotina")
      Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
       NorthbornButton("Missões",onMissions,role=NorthbornButtonRole.Secondary,modifier=Modifier.weight(1f),leadingIcon=NorthbornGlyph.Missions)
       NorthbornButton("Região atual",onRegion,role=NorthbornButtonRole.Secondary,modifier=Modifier.weight(1f),leadingIcon=NorthbornGlyph.World)
