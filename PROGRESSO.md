@@ -1,3 +1,7 @@
+# 1.8.0 — A Lei do Norte (Tecido das Nornas)
+
+Sobre `feat/ascend-1.7.5.9.3`. O app cobra: Lei do Norte (sangria de XP e moedas, queda de nível, podridão de 0 a 4), cobrança em três estágios, o Tear na Jornada, Livro de Perdas, configurações da Lei, widget com o tear e a paleta Tecido das Nornas. Room v11 e backup v13 continuam iguais. As linhas `law:`/`bleed:` vão no ledger do backup. Os horários da cobrança ficam em SharedPreferences, fora do backup. Limites: os alarmes são inexatos; capturas, TalkBack e a atualização física não foram verificados em aparelho. [Visual 1.8.0](docs/VISUAL-1.8.0.md)
+
 # 1.7.5.9.3 — Refinamento Nórdico (NORTHBORN 4.2)
 
 Refinamento estético integral sobre a base `feat/ascend-1.7.5.9.2` (`e147cfd`), preservando 100% das regras de negócio, Room v11, Backup v13, economia do RPG, pinturas existentes e todos os 229 testes automatizados:

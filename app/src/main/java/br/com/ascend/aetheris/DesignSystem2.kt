@@ -105,7 +105,7 @@ fun AetherDialog(
                         color = if (kind == SurfaceKind.Ceremonial) nb.accentBronze else nb.inkPrimary
                     )
                 }
-                NorthbornDivider(NorthbornDividerStyle.DiamondKnot, color = accent.copy(alpha = 0.65f))
+                StitchRule()
             }
         },
         text = { Column(verticalArrangement = Arrangement.spacedBy(12.dp), content = content) },
@@ -137,7 +137,7 @@ fun SectionHeader(title: String, sub: String = "") {
 
 /** Jornada · entrada pelo fiorde, com retrato e progresso na mesma cena. */
 @Composable
-fun CompactHero(s: GameState, day: String, onPortrait: () -> Unit) {
+fun CompactHero(s: GameState, day: String, onPortrait: () -> Unit, compact: Boolean = false) {
     val player = requireNotNull(s.player)
     val xp = Progression.current(s.xp)
     val goal = Progression.requirement(s.level)
@@ -149,7 +149,7 @@ fun CompactHero(s: GameState, day: String, onPortrait: () -> Unit) {
             maxWidth < 310.dp -> 75.dp
             else -> 93.dp
         }
-        RebirthScene(R.drawable.engraved_fjord, 250.dp) { ink ->
+        RebirthScene(R.drawable.engraved_fjord, if (compact) 196.dp else 250.dp) { ink ->
             Column(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(11.dp)
@@ -159,7 +159,7 @@ fun CompactHero(s: GameState, day: String, onPortrait: () -> Unit) {
                     RebirthRune(HistoricalFutharkRune.Raido, ink.accent)
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                         Text("ASCEND  /  MINHA JORNADA", color = ink.title, style = MaterialTheme.typography.labelMedium)
-                        Text(displayDate(day), color = ink.body, style = MaterialTheme.typography.labelMedium)
+                        if (!compact) Text(displayDate(day), color = ink.body, style = MaterialTheme.typography.labelMedium)
                     }
                 }
                 Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom,
@@ -176,18 +176,20 @@ fun CompactHero(s: GameState, day: String, onPortrait: () -> Unit) {
                         if (player.title.isNotBlank()) {
                             Text(player.title, color = ink.body, style = MaterialTheme.typography.bodySmall)
                         }
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        if (!compact) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             ClassEmblem(player.heroClass, Modifier.size(24.dp))
                             Text("Nível ${s.level}", color = ink.accent, style = MaterialTheme.typography.labelLarge)
                         }
                         s.heraldry?.let { HeraldicCrest(it, size = 20.dp) }
                     }
                 }
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Text("$xp/$goal XP", Modifier.weight(1f), color = ink.title, style = MaterialTheme.typography.labelMedium)
-                    Text("${s.coins} fragmentos", color = ink.body, style = MaterialTheme.typography.labelMedium)
+                if (!compact) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("$xp/$goal XP", Modifier.weight(1f), color = ink.title, style = MaterialTheme.typography.labelMedium)
+                        Text("${s.coins} fragmentos", color = ink.body, style = MaterialTheme.typography.labelMedium)
+                    }
+                    RebirthNotchedTrack(xp.toFloat() / goal, ink.accent, ink.body.copy(alpha = .30f))
                 }
-                RebirthNotchedTrack(xp.toFloat() / goal, ink.accent, ink.body.copy(alpha = .30f))
             }
         }
     }

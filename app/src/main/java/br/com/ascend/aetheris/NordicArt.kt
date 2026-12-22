@@ -85,6 +85,7 @@ val Ember=Color(0xFF8D4B43)
 
 @Composable fun Landscape(s:GameState,modifier:Modifier=Modifier,large:Boolean=false){
     val stages=(0..4).map{i->s.assets.find{it.id=="building:$i"}?.stage?:0}
+    val rot=remember(s){rotLevel(s,today())};val rotInk=LocalNorthborn.current.rot
     Box(modifier.fillMaxWidth().height(if(large)260.dp else 168.dp).clip(CutCornerShape(7.dp)).semantics{contentDescription="Vila do Despertar. ${stages.sum()} de 10 etapas recuperadas."}){
         Image(painterResource(R.drawable.nordic_fjord),null,Modifier.matchParentSize(),contentScale=ContentScale.Crop)
         Canvas(Modifier.matchParentSize()){
@@ -95,7 +96,7 @@ val Ember=Color(0xFF8D4B43)
                 if(stage>0){
                     val roof=Path().apply{moveTo(x-8.dp.toPx(),y);lineTo(x,y-7.dp.toPx());lineTo(x+8.dp.toPx(),y)}
                     drawPath(roof,OldBronze.copy(alpha=.5f),style=Stroke(.8.dp.toPx()))
-                    if(stage==2){
+                    if(stage==2&&rot<3){
                         val c=Offset(x,y+3.dp.toPx());val radius=18.dp.toPx()
                         drawCircle(Brush.radialGradient(listOf(Color(0xFFCE904E).copy(alpha=.5f),Color.Transparent),c,radius),radius,c)
                         drawLine(Color(0xFFE1B271),Offset(x-2.dp.toPx(),y),Offset(x-2.dp.toPx(),y+5.dp.toPx()),1.5.dp.toPx())
@@ -105,6 +106,7 @@ val Ember=Color(0xFF8D4B43)
             }
             if(s.assets.any{it.id=="lantern"&&it.equipped}){val c=Offset(w*.5f,h*.86f);drawCircle(Brush.radialGradient(listOf(Color(0xFFE2A95F).copy(alpha=.6f),Color.Transparent),c,h*.13f),h*.13f,c);drawCircle(WornIvory,2.dp.toPx(),c)}
             drawRect(Brush.verticalGradient(listOf(Color.Transparent,Color(0xFF080D13).copy(alpha=.6f))))
+            if(rot>0)drawRect(rotInk.copy(alpha=(.12f*rot).coerceAtMost(.48f)),topLeft=Offset(0f,h*2f/3f),size=androidx.compose.ui.geometry.Size(w,h/3f))
         }
         Text("VILA DO DESPERTAR  /  ${stages.sum()} DE 10",Modifier.align(Alignment.BottomStart).padding(14.dp),color=WornIvory,fontSize=10.sp,letterSpacing=1.5.sp)
     }

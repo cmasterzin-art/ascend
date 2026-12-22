@@ -1,14 +1,14 @@
-# ASCEND — Crônicas da Ascensão · NORTHBORN 4.2
+# ASCEND — Crônicas da Ascensão · A Lei do Norte
 
-O **ASCEND 1.7.5.9.3 · Refinamento Nórdico** eleva o acabamento estético da base `1.7.5.9.2` com placas metálicas acetinadas em supersampling 3× (sem colisão de texto nem bordas pretas pesadas no tema claro), fechos dedicados para tema escuro e tema claro na navegação inferior, abas editoriais unificadas com filete geométrico em bronze, divisores limpos sem halo de recorte, câmara da Mesa de Odin em ferro vulcânico limpo com grade equilibrada, leitura de Mímir sem empilhamento de lombadas, Missões sem banner duplicado e capa atmosférica no Conselho dos Nove. [Relatório visual e comparativos `1.7.5.9.2 × 1.7.5.9.3`](docs/VISUAL-1.7.5.9.3.md)
+O **ASCEND 1.8.0 · A Lei do Norte** faz o app cobrar. Dias programados e não cumpridos sangram XP e moedas (50% → 75% → 100% em falhas seguidas), o nível pode cair, três avisos por dia lembram o que falta, e a Jornada abre com **o Tear**: 14 dias de trama por hábito, com um toque para tecer hoje. O visual muda para o **Tecido das Nornas**, de lã crua, garança, woad e weld, com costuras e o mofo que sobe quando a semana apodrece. A Lei se desliga nas Configurações. [Visual 1.8.0](docs/VISUAL-1.8.0.md) · [Mudanças](CHANGELOG.md)
 
-[**Baixar ASCEND 1.7.5.9.3 · código 37**](downloads/ASCEND-1.7.5.9.3.apk?raw=true) · [SHA-256](downloads/ASCEND-1.7.5.9.3.apk.sha256) · [Validação](VALIDACAO.md)
+[**Baixar ASCEND 1.8.0 · código 38**](downloads/ASCEND-1.8.0.apk?raw=true) · [SHA-256](downloads/ASCEND-1.8.0.apk.sha256) · [Validação](VALIDACAO.md)
 
-Base anterior preservada: [ASCEND 1.7.5.9.2 · código 36](downloads/ASCEND-1.7.5.9.2-forja.apk?raw=true) ([design dos controles](docs/design/NORTHBORN-FORJA.md)) · [APK 1.7.5.9.2 código 35](downloads/ASCEND-1.7.5.9.2.apk?raw=true) ([galeria 4.1](docs/design/NORTHBORN-FINALIZACAO.md)) · [Direção artística](docs/design/NORTHBORN-ART-DIRECTION.md)
+Base anterior preservada: [ASCEND 1.7.5.9.3 · código 37](downloads/ASCEND-1.7.5.9.3.apk?raw=true) ([relatório visual](docs/VISUAL-1.7.5.9.3.md)) · [ASCEND 1.7.5.9.2 · código 36](downloads/ASCEND-1.7.5.9.2-forja.apk?raw=true)
 
-[APK do piloto rústico](downloads/ASCEND-1.7.5.9.1-dev-rustico.apk?raw=true) · [APK de fundos e gravuras](downloads/ASCEND-1.7.5.9.1-dev-gravuras.apk?raw=true) · [APK de escudo, madeira e velino](downloads/ASCEND-1.7.5.9.1-dev-entalhe.apk?raw=true) · [APK da revisão nórdica](downloads/ASCEND-1.7.5.9.1-dev-nordico.apk?raw=true) · [APK do primeiro protótipo](downloads/ASCEND-1.7.5.9.1-dev.apk?raw=true)
-
-[**Baixar APK Android 1.7.5.9**](downloads/ASCEND-1.7.5.9.apk?raw=true) · [APK 1.7.5.1](downloads/ASCEND-1.7.5.1.apk?raw=true) · [APK 1.7.5](downloads/ASCEND-1.7.5.apk?raw=true) · [APK 1.7.3.1](downloads/ASCEND-1.7.3.1.apk?raw=true) · [APK 1.7.3](downloads/ASCEND-1.7.3.apk?raw=true) · [APK 1.7.2](downloads/ASCEND-1.7.2.apk?raw=true) · [APK 1.7.1](downloads/ASCEND-1.7.1.apk?raw=true) · [APK 1.7.0.1](downloads/ASCEND-1.7.0.1.apk?raw=true) · [APK 1.6.9.19](downloads/ASCEND-1.6.9.19.apk?raw=true)
+| Jornada | Livro de Perdas | Podridão 4 | Widget |
+|---|---|---|---|
+| <img src="docs/screenshots/1.8.0/01-jornada-escuro.png" width="190" alt="Jornada 1.8.0 com o Tear"> | <img src="docs/screenshots/1.8.0/02-livro-de-perdas.png" width="190" alt="Livro de Perdas"> | <img src="docs/screenshots/1.8.0/rot-4.png" width="190" alt="Podridão nível 4"> | <img src="docs/screenshots/1.8.0/widget-escuro.png" width="190" alt="Widget com o Tear"> |
 
 Sistema pessoal offline de planejamento estratégico, projetos avançados, agenda adaptativa, foco, base de conhecimento e RPG nórdico para Android 8.0 ou superior. **Tudo funciona localmente**, sem conta, internet, IA externa, anúncios, assinatura ou serviços pagos. O GitHub distribui o código e o instalador; o aplicativo não tem permissão INTERNET.
 
@@ -51,6 +51,6 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`. Preparar as dependências de d
 
 Para usar a chave de depuração preservada, configure `ASCEND_KEYSTORE_PATH` com o caminho do arquivo antes da compilação. Sem essa variável, o Android Gradle Plugin usa a chave de depuração padrão do ambiente. Consulte `ASSINATURA.md` antes de gerar atualizações.
 
-O fluxo central continua: registro por hábito/dia → recompensa com chave determinística → ledger transacional → nível/atributos/moedas derivados. Recompensas são snapshots; editar um hábito não reescreve XP histórico. Estratégias da Mesa de Odin, replanejamentos, Caminhos 3.0, Agenda 3.0, pausas da Forja do Tempo, Conselho dos Nove e Objetivos Pessoais não inventam XP ou moedas nem aplicam penalidades ao RPG.
+O fluxo central continua: registro por hábito/dia → recompensa com chave determinística → ledger transacional → nível/atributos/moedas derivados. Recompensas são snapshots; editar um hábito não reescreve XP histórico. Estratégias da Mesa de Odin, replanejamentos, Caminhos 3.0, Agenda 3.0, pausas da Forja do Tempo, Conselho dos Nove e Objetivos Pessoais não inventam XP ou moedas nem aplicam penalidades ao RPG. A única penalidade é a Lei do Norte (`bleed:*` no ledger), reconciliada e reversível ao corrigir o dia.
 
 Banco **Room v11**, com migrações explícitas `1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11`; **backups v13** leem também arquivos `v1`–`v12`. A migração `10 → 11` é puramente aditiva, acrescentando colunas com `DEFAULT` e 9 novas tabelas estratégicas sem reconstruir ou alterar dados históricos. Nenhum fallback destrutivo é usado. Preferências de aparência, favoritos do Codex, som ambiente e notificações ficam no aparelho via DataStore.

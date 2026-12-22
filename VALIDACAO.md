@@ -1,3 +1,15 @@
+# ASCEND 1.8.0 · A Lei do Norte — Tecido das Nornas
+
+20/12/2026. Branch `claude/trusting-lamport-ckym0k` sobre `feat/ascend-1.7.5.9.3`. Código de versão **`38`** (`versionName = 1.8.0`). **Room v11** e **backup v13** preservados, sem alteração de esquema: a Lei vive no ledger existente. GitHub Actions execução **`50690728657`** (commit `918bb53`, cerca de 15 min).
+
+- `./gradlew testDebugUnitTest assembleDebug lintDebug` concluído com **305 testes aprovados, 0 falhas** e **Android Lint com 0 erros e 62 avisos**. [Build](docs/validation/BUILD-1.8.0.txt) · [Lint](docs/validation/LINT-1.8.0.txt)
+- **APK oficial verificado:** [downloads/ASCEND-1.8.0.apk](downloads/ASCEND-1.8.0.apk?raw=true) com **29.888.374 bytes**, `versionCode='38'`, `versionName='1.8.0'`, `Zipalign OK`, `APK Signature Scheme v2` válida com o certificado oficial `e1f003efe40d53754db66325c40177178aaa81d4ad02ab910c85642c681caae4`, sem permissão `INTERNET` (`POST_NOTIFICATIONS`, `RECEIVE_BOOT_COMPLETED`, `DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`). [Certificado e manifesto](docs/validation/APK-1.8.0.txt)
+- **Checksum SHA-256:** `98ba4caaaecd1ef4561c6c6a5ca309cc246f73c122ebc7999d3ed12a70b6371e`. [SHA-256](downloads/ASCEND-1.8.0.apk.sha256)
+- **Revisão:** revisão estética (impeccable) com uma rodada de correções; revisão de código da branch inteira com 8 achados importantes corrigidos, cada um com teste que falhou antes da correção.
+- **Capturas e limites:** 19 capturas Robolectric em `docs/screenshots/1.8.0/` (Jornada escura/clara/minimalista, 320 dp com fonte 130%, Livro de Perdas, Configurações, diálogos, podridão 0/2/4 e widgets). Alarmes inexatos sujeitos à otimização de bateria; instalação física, TalkBack e notificações em aparelho real ficam pendentes. [Relatório visual](docs/VISUAL-1.8.0.md)
+
+---
+
 # ASCEND 1.7.5.9.3 · Refinamento Nórdico (NORTHBORN 4.2)
 
 23/11/2026. Branch `feat/ascend-1.7.5.9.3` sobre `feat/ascend-1.7.5.9.2` (`e147cfd`). Código de versão **`37`** (`versionName = 1.7.5.9.3`). **Room v11** e **backup v13** preservados integralmente, sem alteração de esquema ou regra de negócio. GitHub Actions execução **`45275139345`** (commit `e6f82ec`, `12m26s`).

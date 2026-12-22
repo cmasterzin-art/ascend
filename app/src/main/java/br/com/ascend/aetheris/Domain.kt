@@ -102,6 +102,7 @@ data class GameState(val player: Player? = null, val habits: List<Habit> = empty
     val rawCoins get() = ledger.sumOf{it.coins}
     val coins get() = rawCoins.coerceAtLeast(0)
     val debt get() = (-rawCoins).coerceAtLeast(0)
+    val xpDebt get() = (-ledger.sumOf{it.xp}).coerceAtLeast(0)
     fun points(attr: Int) = ledger.filter{it.attribute==attr}.sumOf{it.points}.coerceAtLeast(0)
     fun record(habitId: String, date: String = today()) = records.find{it.habitId==habitId && it.date==date}
     @delegate:Transient val restDates by lazy { restDays.map{it.date}.toSet() }

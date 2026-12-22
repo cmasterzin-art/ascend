@@ -23,6 +23,7 @@ import kotlinx.coroutines.delay
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -50,7 +51,7 @@ import java.util.Locale
 @Composable fun currentDay(): String = currentLocalMinute().toLocalDate().toString()
 
 @OptIn(ExperimentalLayoutApi::class)
-@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={}){
+@Composable fun Journey(s:GameState,onProgress:(Habit,HabitRecord?)->Unit,onEdit:(Habit)->Unit,onFocus:(Habit)->Unit,onAdd:()->Unit,onJournal:()->Unit,vm:GameViewModel,relaxed:Boolean,onPlanner:()->Unit={},onAnalysis:()->Unit={},onHistory:()->Unit={},onPortrait:()->Unit={},onMissions:()->Unit={},onRegion:()->Unit={},onPaths:()->Unit={},onInbox:()->Unit={},onPending:()->Unit={},onOpenPath:(String)->Unit={},onMimirReview:()->Unit={},onOdin:()->Unit={},onTimeForge:()->Unit={},onCouncilNine:()->Unit={},onLosses:()->Unit={},onLawAccepted:()->Unit={},onLawSettings:()->Unit={}){
  val now=currentLocalMinute();val day=now.toLocalDate().toString();val rested=day in s.restDates
  val due=if(relaxed&&!rested)s.habits.filter{!it.deleted&&!it.archived&&!it.paused}.sortedBy{it.position} else s.due(day)
  val done=due.count{s.record(it.id,day)?.complete==true};var pendingOnly by remember{mutableStateOf(false)};var detail by remember{mutableStateOf<Habit?>(null)}
@@ -64,20 +65,34 @@ import java.util.Locale
    if (s.focus != null) listState.scrollToItem(0)
   }
   val nb = LocalNorthborn.current
+  val loom = remember(s, day, relaxed) { loomRows(s, day, relaxed = relaxed) }
+  val rot = remember(s, day) { rotLevel(s, day) }
+  val lawIntroSeen by vm.lawIntroSeen.collectAsStateWithLifecycle()
+  val appearance = LocalAppearance.current
   EngravedBackdrop {
    androidx.compose.foundation.lazy.LazyColumn(
-       Modifier.fillMaxSize().testTag("journey_list").semantics{contentDescription="Central da Jornada"},
+       Modifier.fillMaxSize().rotVeil(rot, appearance).testTag("journey_list").semantics{contentDescription="Central da Jornada"},
        state=listState,
        contentPadding=PaddingValues(horizontal=20.dp, vertical=16.dp),
        verticalArrangement=Arrangement.spacedBy(11.dp)
    ){
     s.focus?.let { focus -> item(key="active-focus") { FocusCard(focus,s,vm) } }
-    item {
-     Column {
-      CompactHero(s, day, onPortrait)
-      DayLedger(done, due.size, rested, relaxed)
+    item(key="journey-bar") { JourneyBar(s, day, onLosses) }
+    item(key="loom") {
+     val context = androidx.compose.ui.platform.LocalContext.current
+     val last = remember(context) { demandTimes(context).last() }
+     Loom(loom, loomFooter(done, due.size, last.takeIf { now.toLocalTime() < it }),
+      onWeave = { h -> vm.run { vm.repo.progress(h, day, 1) } },
+      onOpen = { h -> onProgress(h, s.record(h.id, day)) })
+    }
+    if (rot > 0) item(key="rot-line") {
+     Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Eyebrow("O Cronista", nb.accentEmber)
+      Text(rotLine(rot), color = nb.inkPrimary, style = MaterialTheme.typography.bodyMedium, fontStyle = FontStyle.Italic)
      }
     }
+    item { CompactHero(s, day, onPortrait, compact = true) }
+    if (!lawIntroSeen) item(key="law-intro") { LawIntro({ vm.setting("law_intro_seen", true); onLawAccepted() }, onLawSettings) }
     item {
      Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(7.dp)) {
       listOf(
@@ -147,12 +162,12 @@ import java.util.Locale
    }
    val visible=due.filter{!pendingOnly||s.record(it.id,day)?.complete!=true}.sortedBy{s.record(it.id,day)?.complete==true}
    if(visible.isEmpty())item{Empty(if(rested)"Este dia está reservado para descanso. Seus registros e recompensas anteriores continuam guardados." else if(due.isEmpty())"Nenhum hábito para hoje. Abra o Planejador ou crie seu primeiro passo." else "Tudo feito por hoje. Aetheris pode esperar pelo seu próximo passo.")}
-   items(visible.size,key={visible[it].id}){i->val h=visible[i];HabitCard(h,s.record(h.id,day),{if(h.type==0&&s.record(h.id,day)?.complete!=true)vm.run{vm.repo.progress(h,day,1)}else onProgress(h,s.record(h.id,day))},{detail=h},{onFocus(h)},editorial = true)}
+   items(visible.size,key={visible[it].id}){i->val h=visible[i];HabitCard(h,s.record(h.id,day),{if(h.type==0&&s.record(h.id,day)?.complete!=true)vm.run{vm.repo.progress(h,day,1)}else onProgress(h,s.record(h.id,day))},{detail=h},{onFocus(h)},editorial = true,strip=loom.find{it.habit.id==h.id})}
    item{WeekStrip(s,day)}
    item{
     Column(verticalArrangement=Arrangement.spacedBy(12.dp)){
      EngravedDivider(EngravedRail.Council)
-     NorthbornEditorialHeader("Além da rotina", kicker = "Horizonte")
+     NorthbornEditorialHeader("Além da rotina")
      Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){
       NorthbornButton("Missões",onMissions,role=NorthbornButtonRole.Secondary,modifier=Modifier.weight(1f),leadingIcon=NorthbornGlyph.Missions)
       NorthbornButton("Região atual",onRegion,role=NorthbornButtonRole.Secondary,modifier=Modifier.weight(1f),leadingIcon=NorthbornGlyph.World)

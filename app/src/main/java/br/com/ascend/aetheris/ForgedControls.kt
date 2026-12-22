@@ -13,20 +13,12 @@ import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
 
 @Composable
-internal fun forgedPlate(role: NorthbornButtonRole, enabled: Boolean): ImageBitmap? {
-    if (!enabled || LocalAppearance.current.minimal) return null
-    val resource = when (role) {
-        NorthbornButtonRole.Primary -> R.drawable.forge_plate_bronze
-        NorthbornButtonRole.Ceremonial -> R.drawable.forge_plate_ritual
-        NorthbornButtonRole.Confirm -> R.drawable.forge_plate_patina
-        NorthbornButtonRole.Destructive -> R.drawable.forge_plate_oxide
-        NorthbornButtonRole.Secondary, NorthbornButtonRole.Contextual -> {
-            if (LocalNorthborn.current.dark) R.drawable.forge_plate_iron else R.drawable.forge_plate_pewter
-        }
-        NorthbornButtonRole.Tertiary -> return null
-    }
-    return ImageBitmap.imageResource(resource)
-}
+internal fun forgedPlate(role: NorthbornButtonRole, enabled: Boolean): ImageBitmap? =
+    plateResource(role, LocalNorthborn.current.dark, LocalAppearance.current.minimal, enabled)?.let { ImageBitmap.imageResource(it) }
+
+/** 1.8 · Tecido das Nornas: controles foscos de lã e costura, sem placas metálicas. */
+@Suppress("UNUSED_PARAMETER")
+internal fun plateResource(role: NorthbornButtonRole, dark: Boolean, minimal: Boolean, enabled: Boolean): Int? = null
 
 /** Keeps the rendered satin bevel and micro-finials intact across short or multiline labels. */
 internal fun Modifier.forgedFinish(

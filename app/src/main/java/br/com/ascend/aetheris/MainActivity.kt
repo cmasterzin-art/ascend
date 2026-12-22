@@ -1,5 +1,7 @@
 package br.com.ascend.aetheris
 
+import kotlinx.coroutines.flow.onSubscription
+
 import android.Manifest
 import android.os.Build
 import android.os.Bundle
@@ -72,10 +74,10 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
     LaunchedEffect(route){if(route=="weekly")audio.play("page")}
     val snack=remember{SnackbarHostState()}
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()){granted->if(!granted)vm.error.value="As notificações estão desativadas pelo Android. Você pode ativá-las nas configurações do aparelho."}
-    LaunchedEffect(Unit){vm.repo.events.collect{event->effectFor(event)?.let{audio.play(it)};if(event.highlights.isNotEmpty())levelup=event else {snack.currentSnackbarData?.dismiss();launch{snack.showSnackbar(rewardSummary(event).ifBlank{event.message},withDismissAction=true,duration=SnackbarDuration.Short)}}}}
+    LaunchedEffect(Unit){vm.repo.events.onSubscription{launch{runCatching{vm.repo.settle()}}}.collect{event->effectFor(event)?.let{audio.play(it)};if(event.highlights.isNotEmpty())levelup=event else {snack.currentSnackbarData?.dismiss();launch{snack.showSnackbar(rewardSummary(event).ifBlank{event.message},withDismissAction=true,duration=SnackbarDuration.Short)}}}}
     LaunchedEffect(s?.habits,s?.restDays,s?.plans){s?.let{Reminders.sync(context,it.habits,it.restDates,it.plans)}}
     val lifecycle=androidx.lifecycle.compose.LocalLifecycleOwner.current.lifecycle
-    DisposableEffect(lifecycle){val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_RESUME)vm.run{vm.repo.refresh();vm.repo.reconcileFocusTimer()}};lifecycle.addObserver(observer);onDispose{lifecycle.removeObserver(observer)}}
+    DisposableEffect(lifecycle){val observer=LifecycleEventObserver{_,event->if(event==Lifecycle.Event.ON_RESUME)vm.run{vm.repo.settle();vm.repo.reconcileFocusTimer()}};lifecycle.addObserver(observer);onDispose{lifecycle.removeObserver(observer)}}
     val addHabit={habitEditor=Habit(position=s?.habits?.size?:0)}
     Surface(Modifier.fillMaxSize(),color=Night){
         when{
@@ -83,8 +85,8 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
             s!!.player==null->Box(Modifier.safeDrawingPadding()){Onboarding(onRestore={if(!readingBackup)welcomeRestore.launch(arrayOf("application/json","text/plain","application/octet-stream"))}){p,hs->vm.run{vm.repo.create(p,hs)}}}
             else->{val state=s!!;val nb=LocalNorthborn.current;Scaffold(containerColor=nb.canvas,snackbarHost={SnackbarHost(snack){data->Snackbar(data,modifier=Modifier.padding(12.dp).border(1.dp,nb.hairlineStrong,NorthbornShape.md),shape=NorthbornShape.md,containerColor=nb.surfaceElevated,contentColor=nb.inkPrimary,dismissActionContentColor=nb.accentBronze)}},bottomBar={AetherisNavigation(if(route=="memories"&&nav.previousBackStackEntry?.destination?.route=="world")"world" else route){r->nav.navigate(r){popUpTo("journey"){saveState=true};launchSingleTop=true;restoreState=true}}}){padding->
                 Column(Modifier.padding(padding)){
-                    if(route=="settings"||route=="journal"||route=="grimoire"||route=="weekly"||route=="memories"||route=="portrait"||route=="forge"||route=="heraldry"||route=="codex_runico"||route=="planner"||route=="analysis"||route=="focus_history"||route=="paths"||route=="inbox"||route=="pending"||route=="mimir"||route.startsWith("mimir_")||route.startsWith("path/")||route.startsWith("region/")||route.startsWith("location/")||route.startsWith("expedition/")||route.startsWith("odin")||route.startsWith("time_forge")||route.startsWith("council_nine")){
-                        val topTitle = if(route=="settings")"Configurações" else if(route.startsWith("odin"))"Mesa de Odin" else if(route.startsWith("time_forge"))"Forja do Tempo" else if(route.startsWith("council_nine"))"Conselho dos Nove" else if(route=="forge")"A Forja de Darian" else if(route=="heraldry")"Heráldica Rúnica" else if(route=="codex_runico")"Codex Rúnico" else if(route=="grimoire"||route in listOf("planner","analysis","focus_history"))"Hábitos" else if(route=="paths"||route in listOf("inbox","pending"))"Jornada" else if(route.startsWith("path/"))"Caminhos" else if(route=="mimir")"Crônicas · Biblioteca de Mímir" else if(route.startsWith("mimir_notebook/"))"Biblioteca de Mímir" else if(route.startsWith("mimir_page/"))"Caderno" else if(route.startsWith("mimir_review"))"Runas da Memória" else if(route=="weekly")"Crônicas" else if(route=="memories"&&nav.previousBackStackEntry?.destination?.route=="world")"Crônicas" else if(route=="memories"||route=="portrait")"Herói" else if(route.startsWith("region/"))"Atlas" else if(route.startsWith("location/"))"Região" else if(route.startsWith("expedition/"))"Local" else "Diário"
+                    if(route=="settings"||route=="losses"||route=="journal"||route=="grimoire"||route=="weekly"||route=="memories"||route=="portrait"||route=="forge"||route=="heraldry"||route=="codex_runico"||route=="planner"||route=="analysis"||route=="focus_history"||route=="paths"||route=="inbox"||route=="pending"||route=="mimir"||route.startsWith("mimir_")||route.startsWith("path/")||route.startsWith("region/")||route.startsWith("location/")||route.startsWith("expedition/")||route.startsWith("odin")||route.startsWith("time_forge")||route.startsWith("council_nine")){
+                        val topTitle = if(route=="settings")"Configurações" else if(route=="losses")"Jornada" else if(route.startsWith("odin"))"Mesa de Odin" else if(route.startsWith("time_forge"))"Forja do Tempo" else if(route.startsWith("council_nine"))"Conselho dos Nove" else if(route=="forge")"A Forja de Darian" else if(route=="heraldry")"Heráldica Rúnica" else if(route=="codex_runico")"Codex Rúnico" else if(route=="grimoire"||route in listOf("planner","analysis","focus_history"))"Hábitos" else if(route=="paths"||route in listOf("inbox","pending"))"Jornada" else if(route.startsWith("path/"))"Caminhos" else if(route=="mimir")"Crônicas · Biblioteca de Mímir" else if(route.startsWith("mimir_notebook/"))"Biblioteca de Mímir" else if(route.startsWith("mimir_page/"))"Caderno" else if(route.startsWith("mimir_review"))"Runas da Memória" else if(route=="weekly")"Crônicas" else if(route=="memories"&&nav.previousBackStackEntry?.destination?.route=="world")"Crônicas" else if(route=="memories"||route=="portrait")"Herói" else if(route.startsWith("region/"))"Atlas" else if(route.startsWith("location/"))"Região" else if(route.startsWith("expedition/"))"Local" else "Diário"
                         NorthbornTopBar(title = topTitle, onBack = { nav.popBackStack() })
                     }
                     NavHost(
@@ -93,7 +95,8 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
                         popEnterTransition = { craftScreenEnter(appearance.reducedMotion, back = true) },
                         exitTransition = { if (appearance.reducedMotion) ExitTransition.None else fadeOut(tween(150)) }
                     ) {
-                        composable("journey"){Journey(state,{h,r->progress=h to r},{habitEditor=it},{focus=it},addHabit,{nav.navigate("journal")},vm,relaxed,{nav.navigate("planner")},{nav.navigate("analysis")},{nav.navigate("focus_history")},{nav.navigate("portrait")},{nav.navigate("missions")},{nav.navigate("region/${regionLevels.indexOfLast{it<=state.level}.coerceAtLeast(0)}")},{nav.navigate("paths")},{nav.navigate("inbox")},{nav.navigate("pending")},{nav.navigate("path/$it")},{nav.navigate("mimir_review")},{nav.navigate("odin")},{nav.navigate("time_forge")},{nav.navigate("council_nine")})}
+                        composable("journey"){Journey(state,{h,r->progress=h to r},{habitEditor=it},{focus=it},addHabit,{nav.navigate("journal")},vm,relaxed,{nav.navigate("planner")},{nav.navigate("analysis")},{nav.navigate("focus_history")},{nav.navigate("portrait")},{nav.navigate("missions")},{nav.navigate("region/${regionLevels.indexOfLast{it<=state.level}.coerceAtLeast(0)}")},{nav.navigate("paths")},{nav.navigate("inbox")},{nav.navigate("pending")},{nav.navigate("path/$it")},{nav.navigate("mimir_review")},{nav.navigate("odin")},{nav.navigate("time_forge")},{nav.navigate("council_nine")},onLosses={nav.navigate("losses")},onLawAccepted={if(Build.VERSION.SDK_INT>=33)permission.launch(Manifest.permission.POST_NOTIFICATIONS)},onLawSettings={nav.navigate("settings")})}
+                        composable("losses"){LossBookScreen(state){h,d->progress=h to (state.record(h.id,d)?:HabitRecord("${h.id}@$d",h.id,d,0,h.target,h.xp,h.coins,h.points,h.attribute,h.proportional,h.type,h.category,h.unit,h.name))}}
                         composable("odin"){OdinCouncilScreen(state,vm,0,{nav.navigate("planner")},{nav.navigate("paths")},{nav.navigate("council_nine")},{nav.navigate("time_forge")},{nav.navigate("mimir_review")})}
                         composable("odin/{tab}"){back->OdinCouncilScreen(state,vm,back.arguments?.getString("tab")?.toIntOrNull()?:0,{nav.navigate("planner")},{nav.navigate("paths")},{nav.navigate("council_nine")},{nav.navigate("time_forge")},{nav.navigate("mimir_review")})}
                         composable("time_forge"){TimeForgeScreen(state,vm,false,"",{nav.navigate("focus_history")})}
@@ -157,10 +160,26 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
     welcomeBackup?.let{backup->AetherDialog(onDismissRequest={welcomeBackup=null},title="Retomar sua jornada?",confirmButton={SagaButton("Restaurar",{vm.run{vm.repo.importState(backup);welcomeBackup=null}})},dismissButton={TextButton({welcomeBackup=null}){Text("Cancelar")}}){Text("${backup.player?.name} · nível ${backup.level}\n${backup.habits.size} hábitos · ${backup.xp} XP\n\nSeus dados serão restaurados neste aparelho.")}}
     if(readingBackup)AetherDialog(onDismissRequest={},title="Lendo seu backup",confirmButton={}){CircularProgressIndicator(color=Gold)}
     error?.let{AetherDialog(onDismissRequest={vm.error.value=null},title="Não foi possível concluir",confirmButton={TextButton({vm.error.value=null}){Text("Entendi")}}){Text(it)}}
-    levelup?.let{event->LevelUp(event,{levelup=null})}
+    levelup?.let{event->LevelUp(event,{levelup=null},{levelup=null;nav.navigate("losses")})}
 }
-@Composable fun LevelUp(event:GameEvent,onClose:()->Unit){
+@Composable fun LevelUp(event:GameEvent,onClose:()->Unit,onLosses:()->Unit=onClose){
     val nb=LocalNorthborn.current
+    if(isLevelDrop(event)){
+        AetherDialog(
+            onDismissRequest = onClose,
+            title = "O fio se rompe",
+            kind = SurfaceKind.Operational,
+            confirmButton = { NorthbornButton("Ver perdas", { onClose(); onLosses() }, role = NorthbornButtonRole.Primary) },
+            dismissButton = { NorthbornButton("Fechar", onClose, role = NorthbornButtonRole.Tertiary) }
+        ){
+            droppedLevel(event)?.let { Text("Você caiu para o nível $it", color = nb.accentEmber, fontFamily = SagaFont, fontSize = 24.sp) }
+            Text(event.message, color = nb.inkSecondary)
+            event.highlights.filterNot { it.startsWith("O fio se rompe") }.forEach { Text(it, color = nb.inkPrimary) }
+            NorthbornDivider(NorthbornDividerStyle.Hairline)
+            Text("Corrija dias perdidos no Livro de Perdas ou teça hoje para estancar.", color = nb.inkPrimary)
+        }
+        return
+    }
     AetherDialog(
         onDismissRequest = onClose,
         title = if(event.level>0)"Nível ${event.level}" else "Marcas na saga",
@@ -200,15 +219,17 @@ class MainActivity:ComponentActivity(){var widgetHabit by mutableStateOf<String?
 
         // Seção editorial aberta: Ritmo de jornada
         Column(verticalArrangement=Arrangement.spacedBy(8.dp)){
-            NorthbornEditorialHeader("Ritmo de jornada", kicker = "Constância")
+            NorthbornEditorialHeader("Ritmo de jornada")
             Toggle("Modo livre de cobrança de frequência", relaxed, { vm.setting("relaxed", it) })
             Text(
-                if(relaxed)"A jornada oferece hábitos ativos todos os dias, sem cobrança por atraso. A programação original é preservada no calendário."
-                else "Dias não programados são descanso. Nenhuma ausência remove XP, níveis ou conquistas.",
+                rhythmText(relaxed, lawState(s.ledger)?.active==true),
                 color = nb.inkSecondary, fontSize = 13.sp, lineHeight = 19.sp
             )
             Text("Os widgets seguem os dias programados, mesmo no modo livre. Para descanso temporário, pause o hábito no Livro de hábitos.", color = nb.inkTertiary, fontSize = 12.sp, lineHeight = 18.sp)
         }
+
+        NorthbornDivider(NorthbornDividerStyle.Hairline)
+        LawSettingsSection(s, vm)
 
         NorthbornDivider(NorthbornDividerStyle.DiamondKnot)
 

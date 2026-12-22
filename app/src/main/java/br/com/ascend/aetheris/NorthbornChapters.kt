@@ -17,14 +17,14 @@ import androidx.compose.ui.unit.*
 /** Materials follow the kind of work the screen supports. */
 enum class NorthbornChapter { Daily, Strategy, Archive, World, Forge, Utility }
 
-private val NorthbornChapter.material: Int
+private val NorthbornChapter.material: Int?
     get() = when (this) {
         NorthbornChapter.Daily -> R.drawable.surface_oak
-        NorthbornChapter.Strategy -> R.drawable.engraved_iron
+        NorthbornChapter.Strategy -> null // 1.8: lã crua, sem ferro
         NorthbornChapter.Archive -> R.drawable.surface_vellum
-        NorthbornChapter.World -> R.drawable.engraved_iron
+        NorthbornChapter.World -> null
         NorthbornChapter.Forge -> R.drawable.surface_iron
-        NorthbornChapter.Utility -> R.drawable.engraved_iron
+        NorthbornChapter.Utility -> null
     }
 
 private val NorthbornChapter.scene: Int
@@ -53,7 +53,7 @@ private fun NorthbornChapter.ink(palette: NorthbornPalette): Color = when (this)
 internal fun Modifier.chapterBackdrop(chapter: NorthbornChapter): Modifier {
     val nb = LocalNorthborn.current
     val textured = !LocalAppearance.current.minimal
-    val grain = if (textured) ImageBitmap.imageResource(chapter.material) else null
+    val grain = if (textured) chapter.material?.let { ImageBitmap.imageResource(it) } else null
     val opacity = when {
         !nb.dark -> .08f
         chapter == NorthbornChapter.Archive -> .095f

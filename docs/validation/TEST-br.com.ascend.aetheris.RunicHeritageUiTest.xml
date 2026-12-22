@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.com.ascend.aetheris.RunicHeritageUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-23T22:07:31" hostname="runnervm0hi8g" time="41.34">
+<testsuite name="br.com.ascend.aetheris.RunicHeritageUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:59:17" hostname="runnervmee2he" time="36.238">
   <properties/>
-  <testcase name="captureHeraldryAndCodexScreenshots" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="15.219"/>
-  <testcase name="captureArsenalLivingPortrait11LightThemeNarrowAndEtapa0Flows" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="12.608"/>
-  <testcase name="captureForgeUpgradesAndCollectionsScreenshots" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="13.513"/>
+  <testcase name="captureHeraldryAndCodexScreenshots" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="10.516"/>
+  <testcase name="captureArsenalLivingPortrait11LightThemeNarrowAndEtapa0Flows" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="12.543"/>
+  <testcase name="captureForgeUpgradesAndCollectionsScreenshots" classname="br.com.ascend.aetheris.RunicHeritageUiTest" time="13.179"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

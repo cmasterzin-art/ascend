@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="br.com.ascend.aetheris.LoomUiTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:55:03" hostname="runnervmee2he" time="9.288">
+  <properties/>
+  <testcase name="loomAt320dpAndFont130" classname="br.com.ascend.aetheris.LoomUiTest" time="1.83"/>
+  <testcase name="tapTodayOnTimedHabitOpensEditorInsteadOfCompleting" classname="br.com.ascend.aetheris.LoomUiTest" time="1.802"/>
+  <testcase name="tapTodayWeavesSimpleHabit" classname="br.com.ascend.aetheris.LoomUiTest" time="2.173"/>
+  <testcase name="loomIsInFirstViewportOfJourney" classname="br.com.ascend.aetheris.LoomUiTest" time="1.715"/>
+  <testcase name="todayTargetIsAtLeast48dp" classname="br.com.ascend.aetheris.LoomUiTest" time="1.767"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

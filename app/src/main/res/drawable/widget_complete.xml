@@ -1,3 +1,9 @@
-<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#45D7AD80">
-    <item android:drawable="@drawable/widget_forge_primary"/>
+<?xml version="1.0" encoding="utf-8"?>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android" android:color="#40F2EADB">
+    <item>
+        <shape>
+            <solid android:color="@color/widget_ember"/>
+            <corners android:radius="4dp"/>
+        </shape>
+    </item>
 </ripple>

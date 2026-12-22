@@ -24,7 +24,7 @@ import java.time.*
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-@Composable fun HabitCard(h:Habit,r:HabitRecord?,onProgress:()->Unit,onDetail:()->Unit,onFocus:()->Unit, editorial:Boolean = false){
+@Composable fun HabitCard(h:Habit,r:HabitRecord?,onProgress:()->Unit,onDetail:()->Unit,onFocus:()->Unit, editorial:Boolean = false, strip:LoomRow? = null){
  val nb=LocalNorthborn.current
  val target=r?.target?:h.target;val amount=r?.progress?:0;val complete=r?.complete==true;val inProgress=amount>0&&!complete;val color=habitColor(h.color)
  val rawUnit=r?.unit?:h.unit;val unitLabel=if(h.type==2&&(rawUnit.isBlank()||rawUnit=="vez"))"minutos" else rawUnit
@@ -40,6 +40,7 @@ import java.util.Locale
    Text(if(LocalNarrativeNames.current&&h.narrativeName.isNotBlank())h.narrativeName else h.name,style=MaterialTheme.typography.titleMedium,color=nb.inkPrimary)
    if(LocalNarrativeNames.current&&h.narrativeName.isNotBlank())Text(h.name,color=nb.inkSecondary,fontSize=12.sp)
   }
+  strip?.let{LoomStrip(it)}
   if(h.type!=0)Meter(amount.toFloat()/target,if(complete)nb.accentPatina else color,slim=true)
   Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.spacedBy(8.dp)){
    Column(Modifier.weight(1f)){

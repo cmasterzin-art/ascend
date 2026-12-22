@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="br.com.ascend.aetheris.OdinCouncilUiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-23T22:05:13" hostname="runnervm0hi8g" time="15.309">
+<testsuite name="br.com.ascend.aetheris.OdinCouncilUiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-20T22:56:23" hostname="runnervmee2he" time="14.809">
   <properties/>
-  <testcase name="captureAll17RequiredScreenshotsFor175" classname="br.com.ascend.aetheris.OdinCouncilUiTest" time="15.309"/>
+  <testcase name="captureAll17RequiredScreenshotsFor175" classname="br.com.ascend.aetheris.OdinCouncilUiTest" time="14.809"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

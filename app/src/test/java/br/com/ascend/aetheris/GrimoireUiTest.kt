@@ -42,7 +42,7 @@ class GrimoireUiTest{
         compose.onNodeWithContentDescription(offDayLabel).performScrollTo().performClick();shot("grimoire-personalizar")
         compose.onNodeWithText("Salvar").performClick();wait{app.repository.state.value!!.habits.size==1}
         assertEquals(expectedDays,app.repository.state.value!!.habits.single().days)
-        compose.onNodeWithText("Jornada").performClick();compose.onNodeWithText("Os Tomos da Justiça").assertExists()
+        compose.onNodeWithText("Jornada").performClick();compose.onAllNodesWithText("Os Tomos da Justiça").onFirst().assertExists()
         compose.onNodeWithContentDescription("Registrar progresso").performScrollTo().performClick();compose.onNodeWithText("Atingir meta").performScrollTo().performClick();compose.onNodeWithText("Salvar").performClick();wait{app.repository.state.value!!.xp==73L}
         compose.onNodeWithText("Meu estudo de Direito").performScrollTo().performClick();compose.onNodeWithText("Editar",useUnmergedTree=true).performClick()
         compose.onNodeWithText("XP ao atingir a meta").performScrollTo().performTextReplacement("95");compose.onNodeWithText("Salvar").performClick();wait{app.repository.state.value!!.habits.single().xp==95}

@@ -34,7 +34,9 @@ val Ink: Color @Composable get() = LocalNorthborn.current.inkPrimary
 val Muted: Color @Composable get() = LocalNorthborn.current.inkSecondary
 
 @Composable
-fun habitColor(index: Int): Color = if (LocalAppearance.current.dark) {
+fun habitColor(index: Int): Color = habitColorFor(index, LocalAppearance.current.dark)
+
+fun habitColorFor(index: Int, dark: Boolean): Color = if (dark) {
     listOf(Color(0xFFBC9B6A), Color(0xFF84A4C4), Color(0xFFB39EC4), Color(0xFF83A88E), Color(0xFFCC8578))[index.coerceIn(0, 4)]
 } else {
     listOf(Color(0xFF856232), Color(0xFF2E587A), Color(0xFF6B4E8A), Color(0xFF296648), Color(0xFF9C4236))[index.coerceIn(0, 4)]
@@ -156,7 +158,7 @@ fun Panel(modifier: Modifier = Modifier, accent: Color = LocalNorthborn.current.
 
 @Composable
 fun Page(chapter: NorthbornChapter = NorthbornChapter.Utility, content: @Composable ColumnScope.() -> Unit) {
-    Box(Modifier.fillMaxSize().chapterBackdrop(chapter)) {
+    Box(Modifier.fillMaxSize().chapterBackdrop(chapter).wovenGround(LocalNorthborn.current, LocalAppearance.current.minimal)) {
         PageColumn(content)
     }
 }
